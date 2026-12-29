@@ -11,10 +11,10 @@ Landing editorial de 28 Gramos Records: música, 28Fest, colectivo, streetwear y
 - Spotify como primera opción de escucha, junto con Apple Music y Amazon Music.
 - Perfiles de JaguarG, Orlando Doble O y JAREDSSON con imágenes oficiales, tres temas populares por artista, dos lanzamientos y enlaces directos a las tres plataformas.
 - Archivo de 28Fest y estado de los eventos calculado según la fecha de Ciudad de México.
-- Galería de Halloween Edition con las 37 fotos proporcionadas: dos tomas principales y un collage de escenario, disfraces, público y detalles, enlazado desde el flyer. Imágenes ampliables y variantes adaptadas a móvil.
+- Galería de Halloween Edition con las 37 fotos proporcionadas: dos tomas principales y una tira fotográfica de escenario, disfraces, público y detalles, enlazada desde el flyer. Archivo desplazable, imágenes ampliables y variantes adaptadas a móvil.
 - Galería con ampliación de imágenes, cierre con Escape y restauración del foco.
 - Sección editorial de prendas y contacto mediante el Instagram oficial.
-- Collage de merch con las 23 fotografías proporcionadas: retratos, prendas, detalles y escenas del colectivo. Incluye composiciones de distintos tamaños, imágenes ampliables, versiones WebP adaptadas a móvil y consulta por Instagram.
+- Lookbook de merch con las 23 fotografías proporcionadas: dos imágenes protagonistas y una tira fotográfica de retratos, prendas, detalles y escenas del colectivo. Incluye imágenes ampliables, versiones WebP adaptadas a móvil y consulta por Instagram.
 - Tres familias tipográficas locales: Barlow Condensed, DM Sans y Manufacturing Consent, con titulares góticos en mayúsculas, compactos y de trazo firme. Imágenes WebP, metadatos sociales y animaciones que respetan movimiento reducido.
 - Entradas escalonadas, fotografía con movimiento lento, franja tipográfica continua, reflejos y luces de escenario automáticas en móvil.
 - Detalles de interfaz inspirados en GTA: cinco estrellas, rótulos de misión y radar de distrito dibujado en SVG, con la paleta negra, blanca, roja y fucsia de 28 Gramos. El mapa es gráfico y no utiliza geolocalización.
@@ -88,15 +88,15 @@ Las imágenes optimizadas ya están incluidas en `public/`. Para regenerarlas a 
 node scripts/prepare-assets.mjs "ruta/al/directorio/de/referencias"
 ```
 
-El collage de merch utiliza `src/data/merch.ts` y `src/components/Merch.css`. El orden editorial combina fotos de prendas, retratos, escenas de grupo y detalles; en móvil se reorganiza en dos columnas. Los originales se conservan. Para regenerar sus 23 imágenes con versiones de 400 y hasta 960 px y sus metadatos:
+El lookbook de merch utiliza `src/data/merch.ts` y `src/components/Merch.css`. Dos fotos protagonistas se combinan con espacio editorial y un carrusel animado con las otras 21 imágenes. Conserva las 23 fotos y su orden, con flechas, arrastre con mouse y desplazamiento táctil en móvil. Los originales se conservan. Para regenerar sus imágenes con versiones de 400 y hasta 960 px y sus metadatos:
 
 ```sh
 node scripts/prepare-merch.mjs "ruta/al/directorio/de/merch"
 ```
 
-Las variantes WebP suman aproximadamente 1,8 MB y se cargan de forma diferida. Cada foto se puede ampliar en el diálogo accesible existente. El movimiento lento se limita a dos fotos y sigue la pausa, la visibilidad de la sección y la preferencia de movimiento reducido. La consulta de prendas dirige al Instagram de la marca; no se publican precios ni existencias sin confirmar.
+Las variantes WebP suman aproximadamente 1,8 MB y se cargan de forma diferida. Cada foto se puede ampliar en un diálogo accesible, recorrer con los botones Anterior/Siguiente o las flechas del teclado, y cerrar con Escape recuperando el foco original. El carrusel compartido está en `src/components/PhotoRail.tsx` y la ampliación en `src/components/PhotoLightbox.tsx`. Se desplaza continuamente desde que aparece en pantalla, a 52 píxeles por segundo, e invierte el sentido al llegar al extremo. Mantiene el movimiento con el mouse encima e incluye indicador de recorrido y botón de pausa. Se detiene al navegar con teclado, arrastrar, ampliar una imagen o salir de pantalla; también respeta la pausa global y la pestaña oculta. Con movimiento reducido, empieza detenido y el botón de reproducción permite activarlo expresamente. Las flechas del teclado, Inicio y Fin permiten recorrerlo manualmente. Las dos fotos protagonistas conservan su movimiento lento. La consulta de prendas dirige al Instagram de la marca; no se publican precios ni existencias sin confirmar.
 
-La galería del 28Fest Halloween, del 17 de octubre de 2026, se edita en `src/data/halloween.ts` y `src/components/HalloweenGallery.css`. Se muestra junto al archivo del evento y conserva su fecha y lugar. El collage utiliza las proporciones originales de las fotos, cuatro columnas en escritorio, tres en tablet y dos en móvil; la toma principal tiene movimiento lento sujeto a las mismas preferencias de pausa y accesibilidad.
+La galería del 28Fest Halloween, del 17 de octubre de 2026, se edita en `src/data/halloween.ts` y `src/components/HalloweenGallery.css`. Se muestra junto al archivo del evento y conserva su fecha y lugar. Dos tomas principales de distintos tamaños dan paso al mismo carrusel animado con las otras 35 fotos. Todas se pueden ampliar y recorrer. Las vistas previas utilizan recortes editoriales y la ampliación muestra la foto completa. La toma principal tiene movimiento lento sujeto a las mismas preferencias de pausa y accesibilidad.
 
 ```sh
 node scripts/prepare-halloween.mjs "ruta/al/directorio/Halloween event"
@@ -125,7 +125,7 @@ npm run build
 npm run test:e2e
 ```
 
-La suite ejecuta doce pruebas en cuatro tamaños: 1440, 768, 390 y 320 px. Comprueba navegación, tracklist, diálogos, recursos, iconos de plataformas, fechas, animaciones automáticas, brillo del cursor según el dispositivo, HUD, radar, pausa, movimiento reducido, recortes, desbordamiento y reglas de accesibilidad WCAG mediante axe.
+La suite comprueba cuatro tamaños: 1440, 768, 390 y 320 px. Verifica navegación, tracklist, diálogos, recursos, iconos de plataformas, fechas, animaciones automáticas, brillo del cursor según el dispositivo, HUD, radar, pausa, movimiento reducido, recortes, desbordamiento y reglas de accesibilidad WCAG mediante axe. `tests/photo-rail.spec.ts` comprueba el avance automático, las pausas, el teclado y el arrastre de los carruseles.
 
 Las pruebas usan Microsoft Edge si está instalado en Windows. En otros entornos, instala Chromium antes de ejecutarlas:
 

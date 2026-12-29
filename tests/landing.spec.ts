@@ -29,18 +29,42 @@ test('contenido, recursos, fechas y composición responsive', async ({ page }, t
     await expect(page.locator('#artistas').getByRole('heading', { name, exact: true })).toHaveCount(1)
   }
 
-  await expect(page.locator('.merch-collage button')).toHaveCount(23)
+  await expect(page.locator('.merch-image-button')).toHaveCount(23)
   await expect(page.locator('#halloween-2026 .halloween-photo-button')).toHaveCount(37)
   await expect(page.getByRole('link', { name: 'Ver fotos de esta noche' })).toHaveAttribute('href', '#halloween-2026')
   for (const id of ['inicio', 'musica', 'artistas', 'eventos', 'halloween-2026', 'colectivo', 'merch', 'contacto']) {
     await page.locator(`#${id}`).scrollIntoViewIfNeeded()
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
   }
-  const clippedContent = await page.locator('.event-wordmark, .archive-caption, .release-info h3, .footer-headline h2, .merch-heading h2, .merch-frame, .halloween-heading h2, .halloween-frame').evaluateAll(elements => elements.filter(element => {
+  const clippedContent = await page.locator('.event-wordmark, .archive-caption, .release-info h3, .footer-headline h2, .merch-heading h2, .merch-lead .merch-frame, .halloween-heading h2, .halloween-lead .halloween-frame').evaluateAll(elements => elements.filter(element => {
     const bounds = element.getBoundingClientRect()
     return bounds.right > window.innerWidth || bounds.left < 0
   }).map(element => element.className || element.tagName))
   expect(clippedContent).toEqual([])
+  for (const id of ['halloween-archive', 'merch-archive']) {
+    const track = page.locator(`#${id}`)
+    const rail = page.locator('.photo-rail').filter({ has: track })
+    await rail.scrollIntoViewIfNeeded()
+    const previous = rail.getByRole('button', { name: /^Fotos anteriores:/ })
+    const next = rail.getByRole('button', { name: /^Fotos siguientes:/ })
+    await expect(previous).toBeDisabled()
+    for (let step = 0; step < 40 && !await next.isDisabled(); step++) {
+      const before = await track.evaluate(element => element.scrollLeft)
+      await next.click()
+      await expect.poll(() => track.evaluate(element => element.scrollLeft)).toBeGreaterThan(before)
+    }
+    await expect(next).toBeDisabled()
+    await expect(previous).toBeEnabled()
+    const total = id === 'merch-archive' ? 23 : 37
+    await expect(rail.locator('.photo-rail-footer')).toContainText(`${total} / ${total} FOTOS`)
+    await expect(track.locator('button').last()).toBeInViewport()
+    await track.locator('button').last().click()
+    await expect(page.getByRole('dialog').locator('.photo-lightbox-nav > span')).toHaveText(`${total} / ${total}`)
+    await page.keyboard.press('Escape')
+    await expect(track.locator('button').last()).toBeFocused()
+    await previous.click()
+    await expect(next).toBeEnabled()
+  }
   await page.locator('footer').scrollIntoViewIfNeeded()
   await expect.poll(() => page.locator('img').evaluateAll(images => images.every(image => image.complete && image.naturalWidth > 0))).toBe(true)
   expect(await page.locator('img').evaluateAll(images => images.every(image => new URL(image.currentSrc).pathname.startsWith('/28-gramos/images/')))).toBe(true)
@@ -165,10 +189,17 @@ test('menú, tracklist y ampliación de imágenes funcionan con teclado', async 
   await expect(page.getByRole('dialog')).toBeVisible()
   await page.getByRole('button', { name: 'Cerrar imagen' }).click()
   await expect(photograph).toBeFocused()
-  const merch = page.locator('.merch-collage button').first()
+  const merch = page.locator('.merch-image-button').first()
   await merch.click()
   await expect(page.getByRole('dialog')).toHaveAccessibleName('EL CÓDIGO SE PORTA.')
   await expect(page.getByRole('dialog').locator('img')).toHaveAttribute('src', /\/images\/merch\/portrait.webp$/)
+  await page.keyboard.press('ArrowLeft')
+  await expect(page.getByRole('dialog').locator('img')).toHaveAttribute('src', /\/images\/merch\/blue.webp$/)
+  await expect(page.getByRole('dialog').getByText('23 / 23', { exact: true })).toBeVisible()
+  await page.getByRole('button', { name: 'Foto siguiente', exact: true }).click()
+  await expect(page.getByRole('dialog').locator('img')).toHaveAttribute('src', /\/images\/merch\/portrait.webp$/)
+  await page.keyboard.press('ArrowRight')
+  await expect(page.getByRole('dialog').locator('img')).toHaveAttribute('src', /\/images\/merch\/neon.webp$/)
   await page.keyboard.press('Escape')
   await expect(page.getByRole('dialog')).toHaveCount(0)
   await expect(merch).toBeFocused()
