@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { ArrowUpRight, CalendarDays, ChevronLeft, ChevronRight, Disc3 } from 'lucide-react'
 import { agendaEntries, type AgendaEntry } from '../data/agenda'
 import { brand, formatEventDate } from '../data/content'
+import { assetUrl } from '../lib/assets'
 import { ExternalAnchor } from './Primitives'
 import './EventCalendar.css'
 
@@ -66,7 +67,7 @@ export function EventCalendar({ now }: { now: Date }) {
   }
 
   return <section id="calendario" className="event-calendar" aria-labelledby="calendar-title">
-    <div className="calendar-intro"><div><span className="event-directory-kicker"><CalendarDays size={12} aria-hidden="true" />ESTRENOS + EVENTOS</span><h3 id="calendar-title" aria-label="La agenda del 28."><span>Agenda</span><b>28<span aria-hidden="true">.</span></b></h3></div><div className="calendar-filters" role="group" aria-label="Filtrar calendario">{filters.map(item => <button key={item.value} type="button" aria-pressed={filter === item.value} onClick={() => selectFilter(item.value)}>{item.label}</button>)}</div></div>
+    <div className="calendar-intro"><div><span className="event-directory-kicker"><CalendarDays size={12} aria-hidden="true" />ESTRENOS + EVENTOS</span><h3 id="calendar-title" aria-label="La agenda del 28."><span>Agenda</span><span className="calendar-title-number"><img src={assetUrl('images/brand-28.svg?v=2')} alt="28" width="497" height="390" /><span aria-hidden="true">.</span></span></h3></div><div className="calendar-filters" role="group" aria-label="Filtrar calendario">{filters.map(item => <button key={item.value} type="button" aria-pressed={filter === item.value} onClick={() => selectFilter(item.value)}>{item.label}</button>)}</div></div>
     <div className="calendar-layout">
       <div className="calendar-sheet"><div className="calendar-card">
       <div className="calendar-month-panel">
