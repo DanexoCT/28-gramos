@@ -8,13 +8,28 @@ export interface AgendaEntry {
   date: string
   description: string
   location?: string
-  href: string
-  linkLabel: string
-  external: boolean
+  href?: string
+  linkLabel?: string
+  external?: boolean
 }
 
-// Add confirmed future dates here, including their real destinations.
-export const announcedDates: AgendaEntry[] = []
+// Release dates supplied by the brand. Add official destinations when available.
+export const announcedDates: AgendaEntry[] = [
+  {
+    id: 'release-lonely',
+    kind: 'release',
+    title: 'Lonely',
+    date: '2026-12-31',
+    description: 'McChakker',
+  },
+  {
+    id: 'release-sonaba-sacarte-del-barrio',
+    kind: 'release',
+    title: 'Soñaba sacarte del barrio',
+    date: '2027-01-10',
+    description: 'Orlando Doble O',
+  },
+]
 
 export const agendaEntries: AgendaEntry[] = [
   ...musicReleases.map(release => ({
