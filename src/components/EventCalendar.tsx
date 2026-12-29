@@ -47,7 +47,6 @@ export function EventCalendar({ now }: { now: Date }) {
   const entries = agendaEntries.filter(entry => filter === 'all' || entry.kind === filter)
   const selectedEntries = entries.filter(entry => entry.date === selectedDate)
   const cells = monthCells(month)
-  const hasUpcoming = agendaEntries.some(entry => entry.date >= today)
 
   function selectMonth(value: string) {
     setMonth(value)
@@ -85,6 +84,6 @@ export function EventCalendar({ now }: { now: Date }) {
       </div>
     </div>
     <details className="calendar-dates"><summary>VER LAS {entries.length} FECHAS CONFIRMADAS</summary><div>{[...entries].reverse().map(entry => <button key={entry.id} type="button" onClick={() => selectDate(entry.date)} aria-pressed={entry.date === selectedDate} aria-label={`Ir a ${entry.title}, ${formatEventDate(entry.date)}`}><span data-kind={entry.kind}>{entry.kind === 'release' ? 'ESTRENO' : 'EVENTO'}</span><strong>{entry.title}</strong><time dateTime={entry.date}>{formatEventDate(entry.date)}</time></button>)}</div></details>
-    <div className="calendar-footer"><p>{hasUpcoming ? 'Estrenos y eventos, en la misma agenda.' : 'Las próximas fechas se anunciarán aquí.'}</p><ExternalAnchor href={brand.instagram}>Entérate en Instagram<ArrowUpRight size={16} aria-hidden="true" /></ExternalAnchor></div>
+    <div className="calendar-footer"><h4 className="calendar-next-title"><span>La próxima fecha</span>{' '}<strong>se anuncia <em>aquí.</em></strong></h4><ExternalAnchor href={brand.instagram}>Entérate en Instagram<ArrowUpRight size={16} aria-hidden="true" /></ExternalAnchor></div>
   </section>
 }
