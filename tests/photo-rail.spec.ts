@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test'
 
 test('los carruseles se mueven continuamente al aparecer, incluso con el mouse encima', async ({ page }, testInfo) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
-  await page.goto('./')
+  await page.goto('./#halloween-2026')
   await page.evaluate(() => document.fonts.ready)
 
   for (const id of ['halloween-archive', 'merch-archive']) {
@@ -17,7 +17,7 @@ test('los carruseles se mueven continuamente al aparecer, incluso con el mouse e
       let lastSample = start - 100
       function sample(time: number) {
         if (time - lastSample >= 100) { positions.push(element.scrollLeft); lastSample = time }
-        if (time - start >= 1000) resolve(positions)
+        if ((time - start >= 1000 && positions.length >= 7) || time - start >= 2000) resolve(positions)
         else requestAnimationFrame(sample)
       }
       requestAnimationFrame(sample)
@@ -68,7 +68,7 @@ test('los carruseles se mueven continuamente al aparecer, incluso con el mouse e
 })
 
 test('el movimiento reducido permite activar el carrusel expresamente y la pausa global lo detiene', async ({ page }) => {
-  await page.goto('./')
+  await page.goto('./#halloween-2026')
   const track = page.locator('#halloween-archive')
   const rail = page.locator('.photo-rail').filter({ has: track })
   await rail.scrollIntoViewIfNeeded()
@@ -92,7 +92,7 @@ test('el movimiento reducido permite activar el carrusel expresamente y la pausa
 test('arrastrar las fotos con el mouse desplaza el carrusel sin abrirlas', async ({ page, isMobile }) => {
   test.skip(isMobile, 'El arrastre con mouse se comprueba en escritorio y tablet.')
   await page.emulateMedia({ reducedMotion: 'no-preference' })
-  await page.goto('./')
+  await page.goto('./#halloween-2026')
   await page.evaluate(() => document.fonts.ready)
 
   for (const id of ['halloween-archive', 'merch-archive']) {

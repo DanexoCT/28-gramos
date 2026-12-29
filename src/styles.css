@@ -57,7 +57,7 @@ svg { flex-shrink: 0; }
 .hero-description { font-size: 14px; line-height: 1.8; margin-top: 29px; color: #c2bdbb; }
 .artists-section { border-top: 1px solid #30282d; }
 .artists-intro { color: #c2bdbb; font-size: 14px; margin-top: 18px; }
-.artist-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 44px; }
+.artist-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 44px; }
 .artist-card-wrap { min-width: 0; }
 .artist-card { height: 100%; border: 1px solid #393136; background: #100d0f; }
 .artist-image { position: relative; overflow: hidden; aspect-ratio: 1; }
@@ -128,6 +128,7 @@ svg { flex-shrink: 0; }
 .section-title { font-family: var(--font-display); font-size: clamp(60px, 6.7vw, 96px); font-weight: 800; letter-spacing: -.02em; line-height: .96; }
 .outline-text { color: transparent; -webkit-text-stroke: 1px #c7c1bd; }
 .release-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8.3%; margin-top: 51px; align-items: center; }
+.release-grid + .release-grid { margin-top: 72px; padding-top: 64px; border-top: 1px solid #393339; }
 .release-artwork { position: relative; padding: 12px; border: 1px solid #393339; }
 .artwork-frame { position: relative; background: #141214; }
 .artwork-frame > img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
@@ -268,10 +269,17 @@ svg { flex-shrink: 0; }
 .artwork-frame::after { content: ''; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 32%, #f1ede71a 45%, #f1ede72b 49%, transparent 63%); transform: translateX(-130%); pointer-events: none; }
 
 /* Street-game interface details, drawn for 28 Gramos. */
+@property --wanted-level { syntax: '<number>'; inherits: true; initial-value: 5; }
 .wanted-hud { position: absolute; z-index: 2; top: 43px; right: max(56px, calc((100vw - 1320px) / 2)); width: 196px; padding: 10px 12px; background: #08080891; border: 2px solid #080808; box-shadow: 3px 3px 0 #080808; text-align: right; pointer-events: none; }
 .hud-kicker { display: block; font-size: 8px; letter-spacing: .13em; color: var(--color-paper); }
-.wanted-hud .wanted-stars { justify-content: flex-end; gap: 5px; margin-block: 6px; filter: drop-shadow(2px 2px 0 #000); }
-.wanted-hud .wanted-stars svg { width: 27px; height: 27px; stroke: #080808; stroke-width: 1.6px; paint-order: stroke fill; }
+.wanted-hud .wanted-stars { --wanted-level: 5; justify-content: flex-end; gap: 5px; margin-block: 6px; filter: drop-shadow(2px 2px 0 #000); }
+.wanted-hud .wanted-stars svg { --star-index: 0; --star-fill: clamp(0, calc(var(--wanted-level) - var(--star-index)), 1); width: 27px; height: 27px; stroke: #080808; stroke-width: 1.6px; paint-order: stroke fill; overflow: visible; filter: brightness(calc(1 + var(--star-fill) * .2)) drop-shadow(0 0 calc(var(--star-fill) * 5px) rgb(255 220 128 / calc(var(--star-fill) * .65))); }
+.wanted-stars > svg:nth-child(2) { --star-index: 1; }
+.wanted-stars > svg:nth-child(3) { --star-index: 2; }
+.wanted-stars > svg:nth-child(4) { --star-index: 3; }
+.wanted-stars > svg:nth-child(5) { --star-index: 4; }
+.wanted-stars .wanted-star-outline { fill: none; stroke: #b8ad95; stroke-width: 1.2px; }
+.wanted-stars .wanted-star-fill { fill: #fff8dc; clip-path: inset(calc((1 - var(--star-fill)) * 100%) 0 0); }
 .wanted-hud strong { display: block; color: var(--color-paper); font-family: var(--font-display); font-size: 28px; font-weight: 800; line-height: 1; letter-spacing: .025em; text-shadow: 1px 2px 0 #080808; white-space: nowrap; }
 .hud-stripes { display: grid; grid-template-columns: 2fr 1fr; gap: 4px; height: 5px; margin-top: 9px; }
 .hud-stripes > span:first-child { background: var(--color-pink); }
@@ -299,6 +307,7 @@ svg { flex-shrink: 0; }
 .hero[data-entered="true"] .hero-line-text, .hero[data-entered="true"] .hero-last-line > svg path { animation: none !important; }
 [data-motion="on"] .hero-photo img { animation: photograph-drift 24s ease-in-out infinite alternate; }
 [data-motion="on"] .radar-sweep { animation: radar-scan 18s linear infinite; }
+[data-motion="on"] .wanted-stars { animation: wanted-stars-charge 12s linear infinite; }
 [data-motion="on"] .hero-bottom a > svg { animation: scroll-nudge 3.5s ease-in-out infinite; }
 [data-motion="on"] .identity-strip-track { animation: identity-travel 38s linear infinite; }
 [data-motion="on"] .scene-spark { animation: spark-drift 9s ease-in-out infinite; }
@@ -327,6 +336,10 @@ svg { flex-shrink: 0; }
 @keyframes ink-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes photograph-drift { from { transform: scale(1); } to { transform: scale(1.055) translate(-.7%, .5%); } }
 @keyframes radar-scan { to { transform: rotate(360deg); } }
+@keyframes wanted-stars-charge {
+  0%, 8%, 92%, 100% { --wanted-level: 0; }
+  42%, 58% { --wanted-level: 5; }
+}
 @keyframes scroll-nudge { 0%, 70%, 100% { transform: translateY(0); } 80% { transform: translateY(5px); } }
 @keyframes identity-travel { to { transform: translateX(-50%); } }
 @keyframes spark-drift { 0%, 100% { transform: translateY(0) rotate(0); opacity: .22; } 50% { transform: translateY(-13px) rotate(75deg); opacity: .6; } }
@@ -429,6 +442,7 @@ svg { flex-shrink: 0; }
   .micro-copy { font-size: 6px; letter-spacing: .07em; }
   .section-title { font-size: clamp(56px, 11.1vw, 85px); }
   .release-grid { grid-template-columns: 1fr; margin-top: 32px; gap: 38px; }
+  .release-grid + .release-grid { margin-top: 44px; padding-top: 36px; }
   .release-artwork { margin-right: 13px; padding: 9px; }
   .release-kicker { flex-wrap: nowrap; font-size: 7px; }
   .release-kicker > span:last-child { margin-left: auto; width: auto; }

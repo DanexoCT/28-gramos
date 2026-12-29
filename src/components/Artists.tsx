@@ -2,10 +2,12 @@ import { ArrowUpRight, Play } from 'lucide-react'
 import { artists } from '../data/artists'
 import { ExternalAnchor, Reveal, SpotifyIcon } from './Primitives'
 import { AppleMusicIcon, AmazonMusicIcon } from './PlatformIcons'
+import { BrandBackdrop } from './BrandBackdrop'
 
 export function Artists() {
   return <section id="artistas" className="artists-section section-space page-shell" aria-labelledby="artists-title">
-    <Reveal><div className="section-topline"><span className="micro-copy">28 GRAMOS RECORDS / ARTISTAS</span><span className="micro-copy">TRES VOCES. EL MISMO CÓDIGO.</span></div>
+    <BrandBackdrop section="artists" />
+    <Reveal><div className="section-topline"><span className="micro-copy">28 GRAMOS RECORDS / ARTISTAS</span><span className="micro-copy">DOS VOCES. EL MISMO CÓDIGO.</span></div>
       <h2 id="artists-title" className="section-title">LOS QUE <span className="outline-text">SUENAN.</span></h2>
       <p className="artists-intro">La clica tiene nombre. Métete en su sonido.</p>
     </Reveal>

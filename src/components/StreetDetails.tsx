@@ -3,7 +3,7 @@ import { Stars } from './Primitives'
 export function WantedHud() {
   return <div className="wanted-hud" aria-hidden="true">
     <span className="hud-kicker">28GR / MÁXIMO NIVEL</span>
-    <Stars className="wanted-stars" />
+    <Stars className="wanted-stars" progressive />
     <strong>5 ESTRELLAS</strong>
     <div className="hud-stripes"><span /><span /></div>
   </div>

@@ -11,9 +11,14 @@ export function InstagramIcon({ size = 20 }: { size?: number }) {
   return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r=".9" fill="currentColor" stroke="none" /></svg>
 }
 
-export function Stars({ className = '' }: { className?: string }) {
+const starPath = 'm12 1.5 3.12 6.32 6.98 1.02-5.05 4.92 1.19 6.95L12 17.43l-6.24 3.28 1.19-6.95L1.9 8.84l6.98-1.02Z'
+
+export function Stars({ className = '', progressive = false }: { className?: string; progressive?: boolean }) {
   return <span className={`stars ${className}`} aria-hidden="true">
-    {Array.from({ length: 5 }, (_, index) => <svg key={index} viewBox="0 0 24 24" fill="currentColor"><path d="m12 1.5 3.12 6.32 6.98 1.02-5.05 4.92 1.19 6.95L12 17.43l-6.24 3.28 1.19-6.95L1.9 8.84l6.98-1.02Z" /></svg>)}
+    {Array.from({ length: 5 }, (_, index) => <svg key={index} viewBox="0 0 24 24" fill="currentColor">
+      {progressive && <path className="wanted-star-outline" d={starPath} />}
+      <path className={progressive ? 'wanted-star-fill' : undefined} d={starPath} />
+    </svg>)}
   </span>
 }
 

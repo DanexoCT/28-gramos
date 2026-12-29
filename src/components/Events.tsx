@@ -1,54 +1,71 @@
-import { useEffect, useState } from 'react'
-import { ArrowDown, ArrowUpRight, MapPin, Plus } from 'lucide-react'
-import { brand, events, formatEventDate, getEventStatus, type LabelEvent } from '../data/content'
+import { useEffect, useState, type CSSProperties } from 'react'
+import { ArrowRight, ArrowUpRight, CalendarDays, Camera, MapPin, Waves } from 'lucide-react'
+import { brand, events, formatEventDate, getEventStatus } from '../data/content'
+import { archiveFromHash, eventArchives } from '../data/eventArchives'
 import { ExternalAnchor, Reveal, SectionLabel, Stars } from './Primitives'
-import { Modal } from './Modal'
-import { assetUrl } from '../lib/assets'
 import { SceneAtmosphere } from './VisualEffects'
-import { HalloweenGallery } from './HalloweenGallery'
+import { EventGallery } from './EventGallery'
+import './EventArchive.css'
+import { BrandBackdrop } from './BrandBackdrop'
 
 export function Events() {
   const [now, setNow] = useState(() => new Date())
-  const [selected, setSelected] = useState<LabelEvent | null>(null)
+  const [hash, setHash] = useState(() => window.location.hash)
+  const active = archiveFromHash(hash)
+  const next = events.find(event => getEventStatus(event, now) === 'próximo')
+
   useEffect(() => {
     const timer = window.setInterval(() => setNow(new Date()), 60_000)
-    return () => window.clearInterval(timer)
+    const onHashChange = () => setHash(window.location.hash)
+    window.addEventListener('hashchange', onHashChange)
+    return () => { window.clearInterval(timer); window.removeEventListener('hashchange', onHashChange) }
   }, [])
-  const next = events.find(event => getEventStatus(event, now) === 'próximo')
-  const archive = events.filter(event => getEventStatus(event, now) === 'realizado')
-  const halloween = archive.find(event => event.id === '28fest-halloween-2026')
 
-  return <><section id="eventos" className="events-section section-space" data-ambient aria-labelledby="events-title">
-    <SceneAtmosphere festival />
-    <div className="page-shell">
-      <Reveal><div className="section-topline"><SectionLabel number="02">LA NOCHE SE PRENDE</SectionLabel><Stars /></div></Reveal>
-      <div className="event-layout">
-        <Reveal className="event-copy">
-          <div className="event-wordmark" aria-hidden="true">28FEST<span className="wordmark-underline" /></div>
-          <span className="event-pill">{next ? 'PRÓXIMA FECHA' : 'LA NOCHE NO SE ACABA'}</span>
-          <h2 id="events-title">{next ? <>{next.name}<br /><span>{next.edition}</span></> : <>La próxima fecha<br />se anuncia <span>aquí.</span></>}</h2>
-          {next && next.date ? <p className="event-description">{formatEventDate(next.date)} · {next.venue}</p> : <p className="event-description">Perreo abajo. El bajo arriba.<br />La próxima se prende con los 28.</p>}
-          <ExternalAnchor href={next?.infoUrl ?? brand.instagram} className="button button-pink">{next?.infoUrl ? 'Información del evento' : 'Cacha la próxima fecha'}<ArrowUpRight size={18} /></ExternalAnchor>
-          <span className="event-handle">{brand.handle}</span>
+  useEffect(() => {
+    if (!active) return
+    const previousTitle = document.title
+    document.title = `${active.edition} · ${active.date?.slice(0, 4)} — 28 Gramos Records`
+    const frame = window.requestAnimationFrame(() => {
+      document.getElementById(active.galleryId)?.scrollIntoView({ block: 'start', behavior: 'instant' })
+      document.getElementById(`${active.galleryId}-title`)?.focus({ preventScroll: true })
+    })
+    return () => { window.cancelAnimationFrame(frame); document.title = previousTitle }
+  }, [active])
+
+  return <>
+    <section id="eventos" className="events-section event-directory section-space" data-ambient aria-labelledby="events-title">
+      <BrandBackdrop section="events" />
+      <SceneAtmosphere festival />
+      <div className="page-shell">
+        <Reveal>
+          <div className="section-topline"><SectionLabel number="03">NOCHES QUE DEJARON MARCA</SectionLabel><Stars /></div>
+          <div className="event-directory-heading"><h2 id="events-title">28FEST.<br /><span>ASÍ SE VIVIÓ.</span></h2><div><span className="event-directory-kicker">EL ARCHIVO DEL 28</span><p>Cada fecha tiene su propia historia.<br />Elige una edición. Vuelve a estar ahí.</p><span className="event-directory-count">{eventArchives.length} EDICIONES / {eventArchives.reduce((total, event) => total + event.photos.length, 0)} MOMENTOS</span></div></div>
         </Reveal>
-        <Reveal className="event-archive">
-          {archive.map(event => <article key={event.id}>
-            <div className="archive-heading"><span>NOCHES QUE DEJARON MARCA</span><span>{event.date ? formatEventDate(event.date).toUpperCase() : ''}</span></div>
-            <button className="poster-button" onClick={() => setSelected(event)} aria-label={`Ver flyer de ${event.name}, ${event.edition}, evento realizado`}>
-              <div className="poster-pink" aria-hidden="true"><img src={assetUrl('images/festival.webp')} alt="" width="1071" height="1600" loading="lazy" /></div>
-              {event.image && <img className="poster-main" src={event.image} alt="Flyer de Jaredsson en 28Fest, Halloween Edition, 17 de octubre de 2026" width="1209" height="1209" loading="lazy" />}
-              <span className="poster-expand"><Plus size={20} aria-hidden="true" /><span>VER FLYER</span></span>
-              <span className="archive-sticker mission-complete">MISIÓN<br /><strong>CUMPLIDA.</strong></span>
-            </button>
-            <div className="archive-caption"><div><h3>{event.name} / {event.edition}</h3><p><MapPin size={13} aria-hidden="true" />{event.venue} · Zapopan</p></div><span className="status-badge">REALIZADO</span></div>
-            {event.id === halloween?.id && <a className="archive-photo-link" href="#halloween-2026">Ver fotos de esta noche<ArrowDown size={16} aria-hidden="true" /></a>}
-          </article>)}
-        </Reveal>
+        <div className="event-archive-grid">
+          {eventArchives.map((event, index) => {
+            const cover = event.photos[0]
+            return <Reveal key={event.id} className="event-archive-card"><article data-theme={event.theme} aria-labelledby={`${event.galleryId}-card-title`}>
+              <a className="event-card-link" href={`#${event.galleryId}`} aria-label={`Ver evento: ${event.edition}`}>
+                <div className="event-card-image" style={{ '--cover-position': event.coverPosition } as CSSProperties}>
+                  <img src={cover.src} srcSet={`${cover.thumbnail} 400w, ${cover.src} ${cover.width}w`} sizes="(max-width: 767px) 90vw, 46vw" alt={cover.alt} width={cover.width} height={cover.height} loading="lazy" decoding="async" />
+                  <span className="event-card-edition">{event.theme === 'pool' ? <Waves size={15} aria-hidden="true" /> : <Camera size={15} aria-hidden="true" />}{event.season}</span>
+                  <span className="event-card-number" aria-hidden="true">0{index + 1}</span>
+                  <span className="event-card-photo-count"><Camera size={14} aria-hidden="true" />{event.photos.length} FOTOS</span>
+                  <span className="event-card-open" aria-hidden="true"><ArrowUpRight size={25} /></span>
+                </div>
+                <div className="event-card-body">
+                  <div className="event-card-title-row"><h3 id={`${event.galleryId}-card-title`}>{event.edition}</h3><span className="status-badge">REALIZADO</span></div>
+                  <p className="event-card-tagline">{event.tagline}</p>
+                  <div className="event-card-meta"><span><CalendarDays size={14} aria-hidden="true" /><time dateTime={event.date!}>{formatEventDate(event.date!)}</time></span><span><MapPin size={14} aria-hidden="true" />{event.venue}</span></div>
+                  <div className="event-card-bottom"><span>VER FOTOS Y DETALLES</span><ArrowRight size={18} aria-hidden="true" /></div>
+                </div>
+              </a>
+            </article></Reveal>
+          })}
+        </div>
+        <Reveal className="event-next-band"><div><span>LA NOCHE NO SE ACABA.</span><h3>{next ? `${next.name} · ${next.edition}` : 'La próxima fecha se anuncia aquí.'}</h3></div><ExternalAnchor href={next?.infoUrl ?? brand.instagram} className="button button-outline">Cacha la próxima fecha<ArrowUpRight size={17} aria-hidden="true" /></ExternalAnchor></Reveal>
       </div>
-    </div>
-    {selected && <Modal title={`${selected.name} · ${selected.edition} · Archivo`} onClose={() => setSelected(null)}>
-      {selected.image && <img className="dialog-image" src={selected.image} alt={`Flyer original de Jaredsson en ${selected.name}, ${selected.edition}`} width="1209" height="1209" />}
-      <div className="dialog-caption"><strong>EVENTO REALIZADO · {selected.date && formatEventDate(selected.date).toUpperCase()}</strong><p>{selected.venue} · {selected.address}</p><p>Pieza de archivo. Esta edición finalizó; no hay venta de accesos activa.</p></div>
-    </Modal>}
-  </section>{halloween && <HalloweenGallery event={halloween} />}</>
+    </section>
+    {active && <EventGallery key={active.id} event={active} />}
+  </>
 }

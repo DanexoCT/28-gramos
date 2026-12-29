@@ -33,19 +33,4 @@ export const artists = [
       { title: 'Haciendolo Real', type: 'SINGLE · 2026', url: 'https://distrokid.com/hyperfollow/orlandodobleo/haciendolo-real' },
     ],
   },
-  {
-    id: 'jaredsson', name: 'JAREDSSON', image: 'artist-jaredsson.webp',
-    imageAlt: 'Portada de Cargo Lo Mio, de JAREDSSON',
-    description: 'Cargo Lo Mio, Fanssyy y Castigo forman parte de su catálogo. En 5 ESTRELLAS comparte micro en miami bitch, AMOR DE DISCOTEK, KBRONES y DURO.',
-    spotify: '2Sjwk0JjjIqJbvmm7n6sdr', apple: 'https://music.apple.com/us/artist/jaredsson/1636555248', amazon: 'https://music.amazon.com/artists/B0B7P9X92J/jaredsson',
-    tracks: [
-      { title: 'miami bitch', id: '01PYvK8yX5fQPT4pI57kMW', credit: 'Con Orlando Doble O y comboe1' },
-      { title: 'AMOR DE DISCOTEK', id: '2GWQ8uZ7LuoWLpNvtoQ4mR', credit: 'Con Orlando Doble O y ANDREWELL' },
-      { title: 'KBRONES', id: '42yPRpdAdeCn5kSafKvKb3', credit: 'Con Orlando Doble O' },
-    ],
-    releases: [
-      { title: 'Cargo Lo Mio', type: 'SINGLE · 2026', url: 'https://open.spotify.com/track/03N5CUy0xOBl7cQ4zcf4e3' },
-      { title: 'Castigo', type: 'SINGLE · 2026', url: 'https://music.amazon.com/albums/B0GPFHMFKW' },
-    ],
-  },
 ].map(artist => ({ ...artist, image: assetUrl(`images/${artist.image}`) }))

@@ -1,4 +1,5 @@
 import { assetUrl } from '../lib/assets'
+import { merchAnimation } from './merchAnimation'
 
 // Images supplied by the brand. Rebuild with scripts/prepare-merch.mjs.
 export const merchPhotos = [
@@ -75,14 +76,6 @@ export const merchPhotos = [
     "height": 977
   },
   {
-    "id": "boxing",
-    "alt": "Conjunto de boxeo negro con el logotipo de 28 Gramos en el short",
-    "caption": "TAMBIÉN EN EL RING.",
-    "layout": "portrait",
-    "width": 754,
-    "height": 890
-  },
-  {
     "id": "bag",
     "alt": "Bolsa negra con el logotipo de 28 Gramos frente a una mesa",
     "caption": "EL 28 VA CONTIGO.",
@@ -121,14 +114,6 @@ export const merchPhotos = [
     "layout": "standard",
     "width": 960,
     "height": 644
-  },
-  {
-    "id": "ring-crew",
-    "alt": "Grupo junto a un ring de boxeo con prendas de 28 Gramos",
-    "caption": "CON LOS MÍOS.",
-    "layout": "wide",
-    "width": 960,
-    "height": 1085
   },
   {
     "id": "display",
@@ -190,4 +175,5 @@ export const merchPhotos = [
   ...photo,
   src: assetUrl(`images/merch/${photo.id}.webp`),
   thumbnail: assetUrl(`images/merch/${photo.id}-400.webp`),
+  ...(photo.id === 'portrait' ? merchAnimation : { poster: undefined }),
 }))

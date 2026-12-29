@@ -1,0 +1,43 @@
+/* Original brand artwork stays behind the content and never catches clicks. */
+.music-section, .artists-section, .collective-section, .merch-lookbook, .footer { position: relative; isolation: isolate; }
+.brand-backdrop { position: absolute; inset: 0; overflow: clip; pointer-events: none; user-select: none; z-index: -1; }
+.brand-art { position: absolute; display: block; background-repeat: no-repeat; background-size: contain; background-position: center; }
+.brand-backdrop-hero { z-index: -1; }
+.brand-art-monogram-outline { width: min(82vw, 1120px); aspect-ratio: 10425 / 5116; right: -10%; top: 90px; opacity: .16; filter: invert(1) grayscale(1); mix-blend-mode: screen; rotate: -12deg; mask-image: linear-gradient(180deg, #000 20%, transparent 100%); }
+.brand-art-monogram-clean { width: min(90%, 1060px); aspect-ratio: 9884 / 4575; top: -40px; right: -12%; opacity: .13; filter: invert(1); rotate: -8deg; mask-image: linear-gradient(#000 30%, transparent 100%); }
+.brand-art-wanted-sticker { width: 280px; aspect-ratio: 1418 / 844; bottom: 36px; right: 0; opacity: .075; rotate: 9deg; }
+.brand-art-cat-records { width: min(62%, 650px); aspect-ratio: 1280 / 1036; top: -40px; right: -6%; filter: invert(1) grayscale(1); mix-blend-mode: screen; opacity: .14; rotate: 8deg; mask-image: linear-gradient(#000 35%, transparent 95%); }
+.brand-art-bubble-dark { width: 65%; aspect-ratio: 1418 / 427; bottom: 30px; left: -8%; opacity: .055; filter: invert(1) grayscale(1); rotate: -9deg; }
+.event-directory { isolation: isolate; }
+.brand-backdrop-events { z-index: 0; }
+.brand-art-pink-records { width: min(62%, 820px); aspect-ratio: 1280 / 1043; right: -2%; top: -100px; opacity: .14; rotate: 13deg; mask-image: radial-gradient(ellipse at center, #000 18%, transparent 70%); }
+.brand-art-red-records { width: 270px; aspect-ratio: 1372 / 1207; left: -60px; bottom: -40px; opacity: .08; rotate: -15deg; }
+.brand-art-clique-records { width: min(75%, 860px); aspect-ratio: 1476 / 1202; right: -12%; top: -80px; opacity: .1; rotate: 8deg; mask-image: linear-gradient(#000 15%, transparent 80%); }
+.brand-art-drawing-board { width: min(48%, 640px); aspect-ratio: 1182 / 718; top: 50px; right: -80px; opacity: .095; rotate: 10deg; mask-image: linear-gradient(#000 35%, transparent 100%); }
+.brand-art-graffiti-frame { width: min(45%, 620px); aspect-ratio: 1182 / 1155; bottom: -160px; left: -100px; opacity: .07; rotate: -14deg; }
+.brand-art-bubble-light { width: 108%; aspect-ratio: 1418 / 427; left: -4%; bottom: 0; opacity: .055; rotate: -7deg; }
+.brand-art-star-patch { width: 130px; aspect-ratio: 1182 / 1147; top: 62px; right: 18%; opacity: .16; rotate: 13deg; }
+.brand-backdrop-merch-fill .brand-art-bubble-light { width: 92%; height: 90%; aspect-ratio: auto; left: 4%; top: 5%; bottom: auto; opacity: .17; rotate: -5deg; }
+.release-grid { position: relative; }
+.release-brand-sticker { position: absolute; z-index: 1; width: 66px; height: 66px; right: 7%; top: -32px; background: center / contain no-repeat; rotate: 12deg; pointer-events: none; filter: drop-shadow(2px 4px 1px #0008); }
+.collective-brand-sticker { position: absolute; z-index: 2; width: clamp(105px, 12vw, 166px); height: auto; top: 16px; left: 52%; rotate: -11deg; pointer-events: none; filter: drop-shadow(3px 7px 0 #0006); }
+@media (max-width: 1100px) {
+  .brand-art-monogram-outline { top: 140px; width: 110%; right: -28%; opacity: .12; }
+  .brand-art-star-patch { right: 25%; width: 100px; }
+}
+@media (max-width: 767px) {
+  .brand-art-monogram-outline { width: 160%; right: -50%; top: 160px; opacity: .1; }
+  .brand-art-monogram-clean { width: 145%; right: -50%; top: 10px; opacity: .1; }
+  .brand-art-wanted-sticker { width: 180px; bottom: 20px; right: -25px; opacity: .05; }
+  .brand-art-cat-records { width: 105%; right: -35%; top: 20px; opacity: .1; }
+  .brand-art-bubble-dark { width: 100%; left: -30%; bottom: 10px; }
+  .brand-art-pink-records { width: 110%; right: -35%; top: -20px; opacity: .15; }
+  .brand-art-red-records { width: 200px; left: -60px; }
+  .brand-art-clique-records { width: 140%; right: -55%; top: -10px; opacity: .085; }
+  .brand-art-drawing-board { width: 90%; right: -40%; top: 65px; opacity: .08; }
+  .brand-art-graffiti-frame { width: 90%; left: -30%; bottom: -100px; }
+  .brand-art-bubble-light { width: 170%; left: -25%; bottom: 120px; opacity: .045; }
+  .brand-art-star-patch { width: 72px; top: 12px; right: 4%; opacity: .18; }
+  .collective-brand-sticker { width: 112px; left: auto; right: -4px; top: 16px; }
+  .release-brand-sticker { width: 42px; height: 42px; right: 8%; top: -22px; }
+}

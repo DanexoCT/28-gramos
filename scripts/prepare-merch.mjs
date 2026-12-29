@@ -18,13 +18,11 @@ const shots = [
   ['hand', '114803', 'Primer plano de una serpiente sobre una mano y una prenda de 28 Gramos', 'DE CERCA.', 'detail'],
   ['back', '114519', 'Estampado grande en la espalda de una sudadera con luz cálida', 'HASTA EN LA ESPALDA.', 'portrait'],
   ['hoodie', '114704', 'Sudadera de 28 Gramos y gorras negras bajo luces de color', 'CAPUCHA ARRIBA.', 'portrait'],
-  ['boxing', '120213', 'Conjunto de boxeo negro con el logotipo de 28 Gramos en el short', 'TAMBIÉN EN EL RING.', 'portrait'],
   ['bag', '111928', 'Bolsa negra con el logotipo de 28 Gramos frente a una mesa', 'EL 28 VA CONTIGO.', 'wide'],
   ['red-crew', '111941', 'Grupo con diferentes playeras de 28 Gramos bajo iluminación roja', 'MISMO CÓDIGO.', 'wide'],
   ['friends', '110924', 'Tres personas en un evento, una con playera negra de 28 Gramos', 'PUESTO PA’ LA CALLE.', 'standard'],
   ['night', '111900', 'Playeras y sudadera de 28 Gramos en una fotografía nocturna en blanco y negro', 'CERO POSE.', 'standard'],
   ['red-bag', '111955', 'Bolsa estampada de 28 Gramos sobre una mesa bajo luz roja', 'DEL ESTUDIO A LA CALLE.', 'standard'],
-  ['ring-crew', '120029', 'Grupo junto a un ring de boxeo con prendas de 28 Gramos', 'CON LOS MÍOS.', 'wide'],
   ['display', '111400', 'Playeras de 28 Gramos colgadas en una exhibición', 'EL SELLO EN LA PARED.', 'wide'],
   ['hangout', '114621', 'Sudadera con el logotipo blanco y rojo de 28 Gramos durante una reunión', 'SIN FILTRO.', 'portrait'],
   ['drop', '114747', 'Retrato con sudadera de 28 Gramos y el texto Nuevo Drop', 'EL 28 AL FRENTE.', 'portrait'],
@@ -42,6 +40,6 @@ for (const [id, file, alt, caption, layout] of shots) {
   totalBytes += full.size + thumbnail.size
   photos.push({ id, alt, caption, layout, width: full.width, height: full.height })
 }
-const data = `import { assetUrl } from '../lib/assets'\n\n// Images supplied by the brand. Rebuild with scripts/prepare-merch.mjs.\nexport const merchPhotos = ${JSON.stringify(photos, null, 2)}.map(photo => ({\n  ...photo,\n  src: assetUrl(\`images/merch/\${photo.id}.webp\`),\n  thumbnail: assetUrl(\`images/merch/\${photo.id}-400.webp\`),\n}))\n`
+const data = `import { assetUrl } from '../lib/assets'\nimport { merchAnimation } from './merchAnimation'\n\n// Images supplied by the brand. Rebuild with scripts/prepare-merch.mjs.\nexport const merchPhotos = ${JSON.stringify(photos, null, 2)}.map(photo => ({\n  ...photo,\n  src: assetUrl(\`images/merch/\${photo.id}.webp\`),\n  thumbnail: assetUrl(\`images/merch/\${photo.id}-400.webp\`),\n  ...(photo.id === 'portrait' ? merchAnimation : { poster: undefined }),\n}))\n`
 await fs.writeFile('src/data/merch.ts', data)
 console.log(JSON.stringify({ photos: photos.length, webpBytes: totalBytes }))

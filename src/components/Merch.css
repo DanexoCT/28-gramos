@@ -11,6 +11,8 @@
 .merch-contact-sheet { display: flex; justify-content: space-between; gap: 20px; border-top: 1px solid #51434b; margin-top: 48px; padding: 18px 0 26px; font-size: 12px; letter-spacing: .1em; color: #c6bac3; }
 .merch-collage { min-width: 0; }
 .merch-lead { display: grid; grid-template-columns: 1.12fr .88fr; gap: clamp(32px, 5vw, 72px); }
+.merch-primary { display: flex; flex-direction: column; min-width: 0; }
+.merch-logo-fill { position: relative; isolation: isolate; flex: 1; min-height: 160px; margin: 14px 3% 0; }
 .merch-frame { min-width: 0; position: relative; }
 .merch-frame figure { margin: 0; }
 .merch-image-button { display: block; width: 100%; aspect-ratio: 4 / 3; position: relative; overflow: hidden; padding: 0; background: #080808; }
@@ -18,9 +20,9 @@
 .merch-image-button img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .merch-feature .merch-image-button { aspect-ratio: 1.04; }
 .merch-frame-hero img { object-position: 50% 40%; }
+.merch-shot-portrait .merch-image-button { aspect-ratio: 800 / 453; }
 .merch-shot-wanted img { object-position: 100% 50%; }
 .merch-shot-red-crew img, .merch-shot-crew img { object-position: 50% 28%; }
-.merch-shot-boxing img { object-position: 50% 35%; }
 .merch-frame figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 12px; color: #c6bac3; font-size: 11px; line-height: 1.6; letter-spacing: .035em; }
 .merch-frame-mark { flex-shrink: 0; color: #b9adb4; font-family: var(--font-display); font-size: 14px; letter-spacing: .06em; }
 .merch-side { display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; gap: 32px; }
@@ -37,6 +39,7 @@
 .merch-outro .button { margin-left: auto; }
 .merch-contact-note { width: 100%; text-align: right; font-size: 12px; line-height: 1.6; letter-spacing: .07em; color: #c6bac3; }
 [data-motion="on"] .merch-feature img { animation: photograph-drift 24s ease-in-out infinite alternate; }
+[data-motion="on"] .merch-shot-portrait img { animation: none; }
 @media (hover: hover) {
   .merch-expand { opacity: 0; }
   .merch-image-button:hover .merch-expand, .merch-image-button:focus-visible .merch-expand { opacity: 1; }
@@ -50,7 +53,8 @@
   .merch-intro { display: none; }
   .merch-contact-sheet { margin-top: 32px; font-size: 10px; letter-spacing: .04em; padding-bottom: 20px; }
   .merch-lead { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  .merch-lead > .merch-frame { width: 90%; }
+  .merch-primary > .merch-frame { width: 90%; }
+  .merch-logo-fill { flex: none; min-height: 0; height: clamp(74px, 24vw, 110px); margin: 10px 0 0; }
   .merch-side { flex-direction: row; align-items: center; gap: 18px; }
   .merch-side-copy { flex: 1; align-self: center; padding: 0; }
   .merch-side-copy > span { font-size: 10px; }

@@ -20,6 +20,8 @@ export interface Release {
   title: string
   artist: Artist
   artwork: string
+  artworkLabel: string
+  copyright: string
   releasedOn: string
   tracks: Track[]
   platforms: ExternalLink[]
@@ -35,6 +37,7 @@ export interface LabelEvent {
   date: string | null
   venue: string | null
   address?: string
+  city?: string
   image: string | null
   infoUrl?: string
 }
@@ -55,6 +58,7 @@ export const navigation = [
   { label: 'Inicio', href: '#inicio' },
   { label: 'Música', href: '#musica' },
   { label: 'Artistas', href: '#artistas' },
+  { label: 'Colaboradores', href: '#colaboradores' },
   { label: 'Eventos', href: '#eventos' },
   { label: 'La clica', href: '#colectivo' },
   { label: 'Merch', href: '#merch' },
@@ -66,6 +70,8 @@ export const featuredRelease: Release = {
   title: '5 ESTRELLAS',
   artist: { id: 'orlando-doble-o', name: 'Orlando Doble O' },
   artwork: assetUrl('images/5-estrellas.webp'),
+  artworkLabel: '28 GRAMOS RECORDS × VAST GROOVE RECORDS',
+  copyright: '℗ 2026 28GramosRecords & VastGrooveRecords',
   releasedOn: '2026-10-01',
   source: 'https://music.apple.com/us/album/5-estrellas/6810184416',
   platforms: [
@@ -92,6 +98,63 @@ export const featuredRelease: Release = {
   ],
 }
 
+export const jaguarRelease: Release = {
+  id: 'jaguarg',
+  title: 'JAGUARG',
+  artist: { id: 'jaguarg', name: 'JaguarG' },
+  artwork: assetUrl('images/jaguarg-album.webp'),
+  artworkLabel: 'JAGUARG / ÁLBUM',
+  copyright: '℗ 2024 Marco Antonio Islas Salgado',
+  releasedOn: '2025-03-15',
+  source: 'https://music.apple.com/mx/album/jaguarg/1799223008',
+  platforms: [
+    { label: 'Spotify', url: 'https://open.spotify.com/album/7N3tOG96iN4DVGEvd2AVR4' },
+    { label: 'Apple Music', url: 'https://music.apple.com/mx/album/jaguarg/1799223008' },
+    { label: 'Amazon Music', url: 'https://music.amazon.com/albums/B0DYVNQX9P' },
+  ],
+  tracks: [
+    { title: 'Black Rock', featuring: 'comboe1' },
+    { title: 'Qué será de ti.', featuring: 'XYMX.G' },
+    { title: 'Parte de la ¨O¨', featuring: 'Buxer' },
+    { title: 'Bluelabel', featuring: 'Valerio Quezada' },
+    { title: 'Cash Money', featuring: 'YMG GANG' },
+    { title: 'Dinero Blanco', featuring: 'Armando Tello' },
+    { title: 'Nadie.', featuring: 'Jaredsson' },
+    { title: 'Cortez 72.' },
+    { title: 'Dando el Gallo.' },
+    { title: 'Barrio' },
+    { title: 'No eres mía.' },
+    { title: 'Hasta el suelo.' },
+    { title: 'Luna Reflejada.' },
+    { title: 'Pa la calle se pego.' },
+    { title: 'La moraleja.' },
+    { title: 'Tengo Tiempo.' },
+  ],
+}
+
+export const musicReleases: Release[] = [featuredRelease, jaguarRelease]
+
+export const halloweenEvent: LabelEvent = {
+  id: '28fest-halloween-2026',
+  name: '28Fest',
+  edition: 'Halloween Edition',
+  date: '2026-10-17',
+  venue: 'Terraza Diamante',
+  address: 'Colima 105, El Mante, Zapopan',
+  city: 'Zapopan',
+  image: assetUrl('images/comboe1.webp'),
+}
+
+export const poolPartyEvent: LabelEvent = {
+  id: '28fest-pool-party-2025',
+  name: '28Fest',
+  edition: 'Pool Party',
+  date: '2025-04-17',
+  venue: 'Terraza As de Oro',
+  address: 'Avenida Tesoro',
+  image: null,
+}
+
 export const events: LabelEvent[] = [
   {
     id: 'next-28fest',
@@ -102,15 +165,8 @@ export const events: LabelEvent[] = [
     image: null,
     infoUrl: brand.instagram,
   },
-  {
-    id: '28fest-halloween-2026',
-    name: '28Fest',
-    edition: 'Halloween Edition',
-    date: '2026-10-17',
-    venue: 'Terraza Diamante',
-    address: 'Colima 105, El Mante, Zapopan',
-    image: assetUrl('images/jaredsson.webp'),
-  },
+  halloweenEvent,
+  poolPartyEvent,
 ]
 
 /** Dates in the supplied flyers are calendar dates in Mexico City. */
