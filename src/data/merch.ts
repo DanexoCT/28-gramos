@@ -1,5 +1,6 @@
 import { assetUrl } from '../lib/assets'
 import { merchAnimation } from './merchAnimation'
+import { newMerchPhotos } from './editorialPhotos'
 
 // Images supplied by the brand. Rebuild with scripts/prepare-merch.mjs.
 export const merchPhotos = [
@@ -176,4 +177,4 @@ export const merchPhotos = [
   src: assetUrl(`images/merch/${photo.id}.webp`),
   thumbnail: assetUrl(`images/merch/${photo.id}-400.webp`),
   ...(photo.id === 'portrait' ? merchAnimation : { poster: undefined }),
-}))
+})).concat(newMerchPhotos.map(photo => ({ ...photo, poster: undefined })))

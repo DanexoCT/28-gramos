@@ -40,6 +40,6 @@ for (const [id, file, alt, caption, layout] of shots) {
   totalBytes += full.size + thumbnail.size
   photos.push({ id, alt, caption, layout, width: full.width, height: full.height })
 }
-const data = `import { assetUrl } from '../lib/assets'\nimport { merchAnimation } from './merchAnimation'\n\n// Images supplied by the brand. Rebuild with scripts/prepare-merch.mjs.\nexport const merchPhotos = ${JSON.stringify(photos, null, 2)}.map(photo => ({\n  ...photo,\n  src: assetUrl(\`images/merch/\${photo.id}.webp\`),\n  thumbnail: assetUrl(\`images/merch/\${photo.id}-400.webp\`),\n  ...(photo.id === 'portrait' ? merchAnimation : { poster: undefined }),\n}))\n`
+const data = `import { assetUrl } from '../lib/assets'\nimport { merchAnimation } from './merchAnimation'\nimport { newMerchPhotos } from './editorialPhotos'\n\n// Images supplied by the brand. Rebuild with scripts/prepare-merch.mjs.\nexport const merchPhotos = ${JSON.stringify(photos, null, 2)}.map(photo => ({\n  ...photo,\n  src: assetUrl(\`images/merch/\${photo.id}.webp\`),\n  thumbnail: assetUrl(\`images/merch/\${photo.id}-400.webp\`),\n  ...(photo.id === 'portrait' ? merchAnimation : { poster: undefined }),\n})).concat(newMerchPhotos.map(photo => ({ ...photo, poster: undefined })))\n`
 await fs.writeFile('src/data/merch.ts', data)
 console.log(JSON.stringify({ photos: photos.length, webpBytes: totalBytes }))

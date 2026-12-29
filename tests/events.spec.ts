@@ -4,6 +4,7 @@ import AxeBuilder from '@axe-core/playwright'
 test('cada evento conserva sus fotos, fecha y lugar al cambiar de edición y volver atrás', async ({ page }, testInfo) => {
   await page.goto('./#eventos')
   await expect(page.locator('.event-archive-card')).toHaveCount(2)
+  await expect(page.locator('.event-card-tagline').last()).toHaveText('LA CERVEZA FRÍA. EL BAJO CALIENTE.')
   await expect(page.locator('.event-gallery')).toHaveCount(0)
   await page.getByRole('link', { name: 'Ver evento: Pool Party', exact: true }).click()
   const pool = page.locator('#pool-party-2025')
@@ -13,6 +14,7 @@ test('cada evento conserva sus fotos, fecha y lugar al cambiar de edición y vol
   await expect(pool.locator('.event-gallery-facts')).toContainText('Terraza As de Oro')
   await expect(pool.locator('.event-gallery-facts')).toContainText('Avenida Tesoro')
   await expect(pool.locator('.event-photo-button')).toHaveCount(6)
+  await expect(pool.locator('.event-cover-copy strong')).toHaveText('LA CERVEZA FRÍA. EL BAJO CALIENTE.')
   await expect(page.locator('#halloween-2026')).toHaveCount(0)
   expect(await pool.locator('.event-photo-button img').evaluateAll(images => images.every(image => image.getAttribute('src')?.includes('/images/pool-party-2025/')))).toBe(true)
   await pool.locator('.event-cover-button').click()

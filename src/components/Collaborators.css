@@ -11,6 +11,9 @@
 .collaborator-portrait { position: relative; flex-shrink: 0; width: min(100%, 300px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; outline: 1px solid #ffffff40; outline-offset: 9px; }
 .collaborator-portrait img { width: 100%; height: 100%; object-fit: cover; }
 .collaborator-portrait[data-layout="spotify-screenshot"] img { position: absolute; width: 510.494%; max-width: none; height: auto; left: -12.346%; top: -13.889%; }
+.collaborator-portrait[data-layout="poster"] { width: min(100%, 360px); border-radius: 2px; outline-offset: 0; }
+.collaborator-portrait[data-layout="poster"] img { object-fit: contain; }
+.collaborator-card[data-kind="live"] .collaborator-visual { background: radial-gradient(ellipse at 65% 50%, #54203666, transparent 70%), #100d10; }
 .collaborator-visual-signature { color: #f1ede7; font-family: var(--font-display); font-size: clamp(40px, 4vw, 56px); font-weight: 700; line-height: 1; letter-spacing: .025em; text-align: center; }
 .collaborator-visual-signature > span { display: block; color: #b9adb4; font-family: var(--font-sans); font-size: 9px; font-weight: 400; margin-top: 12px; letter-spacing: .16em; }
 .collaborator-body { min-width: 0; padding: clamp(28px, 4.2vw, 60px); }
@@ -27,6 +30,10 @@
 .collaborator-track small { display: block; color: #b9adb4; margin-top: 6px; font-size: 11px; line-height: 1.6; }
 .collaborator-track:hover { color: var(--color-pink); }
 .collaborator-instagram { margin-top: 28px; }
+.collaborator-live-promo { margin-top: 28px; padding: 18px 20px; border-left: 2px solid var(--color-pink); background: #26142066; }
+.collaborator-live-promo > span { color: #d1bac9; font-size: 9px; letter-spacing: .12em; }
+.collaborator-live-promo strong { display: block; margin-top: 12px; font-family: var(--font-display); font-size: 30px; line-height: 1.1; font-weight: 700; }
+.collaborator-live-promo p { margin-top: 12px; color: #c6bac3; font-size: 12px; line-height: 1.8; }
 @media (min-width: 768px) and (max-width: 1100px) {
   .main-navigation { gap: 8px; }
   .main-navigation > a { font-size: 9px; letter-spacing: .04em; }

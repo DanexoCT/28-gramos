@@ -1,18 +1,18 @@
 import { useEffect, useState, type CSSProperties } from 'react'
 import { ArrowRight, ArrowUpRight, CalendarDays, Camera, MapPin, Waves } from 'lucide-react'
-import { brand, events, formatEventDate, getEventStatus } from '../data/content'
+import { formatEventDate } from '../data/content'
 import { archiveFromHash, eventArchives } from '../data/eventArchives'
-import { ExternalAnchor, Reveal, SectionLabel, Stars } from './Primitives'
+import { Reveal, SectionLabel, Stars } from './Primitives'
 import { SceneAtmosphere } from './VisualEffects'
 import { EventGallery } from './EventGallery'
 import './EventArchive.css'
 import { BrandBackdrop } from './BrandBackdrop'
+import { EventCalendar } from './EventCalendar'
 
 export function Events() {
   const [now, setNow] = useState(() => new Date())
   const [hash, setHash] = useState(() => window.location.hash)
   const active = archiveFromHash(hash)
-  const next = events.find(event => getEventStatus(event, now) === 'próximo')
 
   useEffect(() => {
     const timer = window.setInterval(() => setNow(new Date()), 60_000)
@@ -38,8 +38,8 @@ export function Events() {
       <SceneAtmosphere festival />
       <div className="page-shell">
         <Reveal>
-          <div className="section-topline"><SectionLabel number="03">NOCHES QUE DEJARON MARCA</SectionLabel><Stars /></div>
-          <div className="event-directory-heading"><h2 id="events-title">28FEST.<br /><span>ASÍ SE VIVIÓ.</span></h2><div><span className="event-directory-kicker">EL ARCHIVO DEL 28</span><p>Cada fecha tiene su propia historia.<br />Elige una edición. Vuelve a estar ahí.</p><span className="event-directory-count">{eventArchives.length} EDICIONES / {eventArchives.reduce((total, event) => total + event.photos.length, 0)} MOMENTOS</span></div></div>
+          <div className="section-topline"><SectionLabel number="02">NOCHES QUE DEJARON MARCA</SectionLabel><Stars /></div>
+          <div className="event-directory-heading"><h2 id="events-title">28FEST.<br /><span>ASÍ SE VIVIÓ.</span></h2><div><span className="event-directory-kicker">EL ARCHIVO DEL 28</span><p>Cada fecha tiene su propia historia.<br />Elige una edición. Vuelve a estar ahí.</p><span className="event-directory-count">{eventArchives.length} EDICIONES / {eventArchives.reduce((total, event) => total + event.photos.length, 0)} MOMENTOS</span><a className="event-calendar-jump" href="#calendario"><CalendarDays size={14} aria-hidden="true" />Ver calendario<ArrowUpRight size={15} aria-hidden="true" /></a></div></div>
         </Reveal>
         <div className="event-archive-grid">
           {eventArchives.map((event, index) => {
@@ -63,7 +63,7 @@ export function Events() {
             </article></Reveal>
           })}
         </div>
-        <Reveal className="event-next-band"><div><span>LA NOCHE NO SE ACABA.</span><h3>{next ? `${next.name} · ${next.edition}` : 'La próxima fecha se anuncia aquí.'}</h3></div><ExternalAnchor href={next?.infoUrl ?? brand.instagram} className="button button-outline">Cacha la próxima fecha<ArrowUpRight size={17} aria-hidden="true" /></ExternalAnchor></Reveal>
+        <EventCalendar now={now} />
       </div>
     </section>
     {active && <EventGallery key={active.id} event={active} />}

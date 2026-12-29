@@ -1,4 +1,5 @@
 import { assetUrl } from '../lib/assets'
+import { newCollectivePhotos } from './editorialPhotos'
 
 export interface Artist {
   id: string
@@ -43,9 +44,14 @@ export interface LabelEvent {
 }
 
 export interface GalleryImage {
+  id: string
   src: string
+  thumbnail: string
+  thumbnailWidth: number
   alt: string
   caption: string
+  width: number
+  height: number
 }
 
 export const brand = {
@@ -58,10 +64,10 @@ export const navigation = [
   { label: 'Inicio', href: '#inicio' },
   { label: 'Música', href: '#musica' },
   { label: 'Artistas', href: '#artistas' },
-  { label: 'Colaboradores', href: '#colaboradores' },
   { label: 'Eventos', href: '#eventos' },
   { label: 'La clica', href: '#colectivo' },
   { label: 'Merch', href: '#merch' },
+  { label: 'Colaboradores', href: '#colaboradores' },
   { label: 'Contacto', href: '#contacto' },
 ]
 
@@ -186,13 +192,24 @@ export function formatEventDate(date: string): string {
 
 export const gallery: GalleryImage[] = [
   {
+    id: 'collective-original',
     src: assetUrl('images/collective-1220.webp'),
+    thumbnail: assetUrl('images/collective-700.webp'),
+    thumbnailWidth: 700,
     alt: 'El colectivo reunido con sudaderas y gorras de 28 Gramos Records',
     caption: 'LA CLICA. SIN POSE.',
+    width: 1220,
+    height: 1224,
   },
   {
+    id: 'portrait-original',
     src: assetUrl('images/portrait-1220.webp'),
+    thumbnail: assetUrl('images/portrait-700.webp'),
+    thumbnailWidth: 700,
     alt: 'Retrato con gorra negra y sudadera del logotipo gótico de 28 Gramos',
     caption: 'EL CÓDIGO SE PORTA.',
+    width: 1220,
+    height: 1214,
   },
+  ...newCollectivePhotos,
 ]

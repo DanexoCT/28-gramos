@@ -46,7 +46,7 @@ export const eventArchives: EventArchive[] = [
     shortName: 'Pool Party',
     season: 'SEMANA SANTA / 2025',
     theme: 'pool',
-    tagline: 'EL AGUA FRÍA. EL BAJO CALIENTE.',
+    tagline: 'LA CERVEZA FRÍA. EL BAJO CALIENTE.',
     story: 'La alberca, el escenario y los nuestros. Semana Santa se vivió al ritmo del 28.',
     galleryTitle: 'Así se vivió la pool',
     coverPosition: '50% 38%',

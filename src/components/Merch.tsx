@@ -32,7 +32,7 @@ export function Merch() {
     <BrandBackdrop section="merch" />
     <div className="page-shell">
       <Reveal>
-        <div className="section-topline"><SectionLabel number="05">EL CÓDIGO SE PORTA</SectionLabel><span className="merch-archive-label">28GR / ARCHIVO VISUAL</span></div>
+        <div className="section-topline"><SectionLabel number="04">EL CÓDIGO SE PORTA</SectionLabel><span className="merch-archive-label">28GR / ARCHIVO VISUAL</span></div>
         <div className="merch-heading"><div><span className="merch-kicker">MERCH / 28 GRAMOS</span><h2 id="merch-title">EL CÓDIGO<br /><span>SE PORTA.</span></h2></div><div className="merch-intro"><Stars /><p>Prendas, detalles y los nuestros.<br />El 28, puesto en la calle.</p><span className="brand-signature">Puesto pa’ la calle.</span></div></div>
       </Reveal>
       <div className="merch-contact-sheet"><span>DE CERCA. SIN POSE.</span><span>LOOKBOOK / {merchPhotos.length} TOMAS</span></div>
