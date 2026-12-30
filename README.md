@@ -112,6 +112,8 @@ El lookbook de merch utiliza `src/data/merch.ts` y `src/components/Merch.css`. E
 node scripts/prepare-merch.mjs "ruta/al/directorio/de/merch"
 ```
 
+La vitrina de playeras aparece antes del lookbook, en `MerchShowcase.tsx` y `MerchShowcase.css`, con los cuatro diseños de `src/data/merchProducts.ts`. Utiliza los recortes con transparencia de los PNG proporcionados por la marca; conserva los estampados originales. Con mouse, la prenda elegida crece un 22 %, sube 24 px y se coloca por delante de las demás, con una transición de 700 ms y sombra. El fondo permanece quieto y las otras playeras se atenúan. El foco de teclado activa el mismo efecto; la pausa global y el movimiento reducido lo detienen. En móvil se muestran en una cuadrícula de dos columnas y un toque abre la ampliación. Su galería recorre los cuatro modelos con teclado o botones y restaura el foco al cerrar. La consulta dirige al Instagram de la marca. Los WebP de 784 y 400 px suman unos 215 KB; se regeneran con `node scripts/prepare-merch-products.mjs "ruta/a/merch page"`. `tests/merch-showcase.spec.ts` cubre el relieve, la superposición, la pausa, la ampliación y el foco.
+
 Las cuatro fotos editoriales adicionales se editan en `src/data/editorialPhotos.ts`. Dos se incluyen en `gallery` de `src/data/content.ts` y dos se añaden al carrusel de merch. Se preparan desde las capturas originales con `node scripts/prepare-editorial-photos.mjs "ruta/a/28gramos group"`. Las versiones completas y sus miniaturas suman unos 554 KB. No se atribuyen a ninguna edición de 28Fest sin confirmar su evento.
 
 Para regenerar la animación, sus variantes y `src/data/merchAnimation.ts`:

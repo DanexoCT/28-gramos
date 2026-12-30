@@ -7,6 +7,7 @@ import { PhotoRail } from './PhotoRail'
 import { PhotoLightbox } from './PhotoLightbox'
 import { useVisualEffects } from './VisualEffects'
 import { BrandBackdrop } from './BrandBackdrop'
+import { MerchShowcase } from './MerchShowcase'
 import './Merch.css'
 
 type MerchPhoto = (typeof merchPhotos)[number]
@@ -35,6 +36,7 @@ export function Merch() {
         <div className="section-topline"><SectionLabel number="04">EL CÓDIGO SE PORTA</SectionLabel><span className="merch-archive-label">28GR / ARCHIVO VISUAL</span></div>
         <div className="merch-heading"><div><span className="merch-kicker">MERCH / 28 GRAMOS</span><h2 id="merch-title">EL CÓDIGO<br /><span>SE PORTA.</span></h2></div><div className="merch-intro"><Stars /><p>Prendas, detalles y los nuestros.<br />El 28, puesto en la calle.</p><span className="brand-signature">Puesto pa’ la calle.</span></div></div>
       </Reveal>
+      <MerchShowcase />
       <div className="merch-contact-sheet"><span>DE CERCA. SIN POSE.</span><span>LOOKBOOK / {merchPhotos.length} TOMAS</span></div>
       <div className="merch-collage">
         <Reveal className="merch-lead">

@@ -6,8 +6,8 @@ import './PhotoRail.css'
 
 type Photo = { id: string; src: string; poster?: string; alt: string; caption: string; width: number; height: number }
 
-export function PhotoLightbox<T extends Photo>({ photos, selected, title, context, onSelect, onClose }: {
-  photos: T[]; selected: T; title: string; context?: string; onSelect: (photo: T) => void; onClose: () => void
+export function PhotoLightbox<T extends Photo>({ photos, selected, title, context, imageClassName = '', onSelect, onClose }: {
+  photos: T[]; selected: T; title: string; context?: string; imageClassName?: string; onSelect: (photo: T) => void; onClose: () => void
 }) {
   const { enabled } = useVisualEffects()
   const index = photos.findIndex(photo => photo.id === selected.id)
@@ -26,7 +26,7 @@ export function PhotoLightbox<T extends Photo>({ photos, selected, title, contex
   }, [move])
 
   return <Modal title={title} onClose={onClose}>
-    <img className="dialog-image" src={selected.poster && !enabled ? selected.poster : selected.src} alt={selected.alt} width={selected.width} height={selected.height} />
+    <img className={`dialog-image ${imageClassName}`} src={selected.poster && !enabled ? selected.poster : selected.src} alt={selected.alt} width={selected.width} height={selected.height} />
     {context && <div className="dialog-caption"><strong>{context}</strong><p>{selected.caption}</p></div>}
     <div className="photo-lightbox-nav">
       <button type="button" onClick={() => move(-1)} aria-label="Foto anterior"><ChevronLeft size={20} aria-hidden="true" /><span>Anterior</span></button>
