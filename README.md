@@ -16,7 +16,7 @@ Landing editorial de 28 Gramos Records: música, 28Fest, colectivo, streetwear y
 - Galerías de Halloween y Pool Party con las 37 y 6 fotografías proporcionadas, respectivamente. Se abre una sola edición a la vez, con carrusel animado, ampliación, regreso al archivo, cambio de evento y enlaces directos compartibles.
 - Galería con ampliación de imágenes, cierre con Escape y restauración del foco.
 - La clica combina el collage original con dos fotos de grupo nuevas, en blanco y negro y con luz roja. Sus cuatro imágenes se recorren desde la ampliación con flechas y conservan sus metadatos de tamaño.
-- Sección editorial de prendas y contacto mediante el Instagram oficial.
+- Sección editorial de prendas, contacto por Instagram y enlaces a TikTok y YouTube.
 - Lookbook de merch con 23 tomas: una animación protagonista, una foto destacada y una tira fotográfica de retratos, prendas, detalles y escenas del colectivo. Incluye las fotos de la moto y del dije de 28 Gramos, imágenes ampliables, versiones WebP adaptadas a móvil y consulta por Instagram.
 - Tres familias tipográficas locales: Barlow Condensed, DM Sans y Manufacturing Consent, con titulares góticos en mayúsculas, compactos y de trazo firme. Imágenes WebP, metadatos sociales y animaciones que respetan movimiento reducido.
 - Entradas escalonadas, fotografía con movimiento lento, franja tipográfica continua, reflejos y luces de escenario automáticas en móvil.
@@ -85,6 +85,8 @@ La imagen de JaguarG procede de la captura de perfil facilitada por el usuario; 
 Edita `src/data/content.ts` para cambiar enlaces, artistas, lanzamientos, fotografías y eventos. Cada evento admite nombre, edición, fecha ISO `AAAA-MM-DD`, lugar, dirección, imagen y enlace de información. El estado se calcula con la fecha del visitante en la zona `America/Mexico_City`; una fecha vacía significa «por anunciar». No hay venta, precios históricos ni audio simulado.
 
 - Instagram oficial: https://www.instagram.com/28gramosrecords/
+- TikTok: https://www.tiktok.com/@28gramosrecords (enlace facilitado por la marca).
+- YouTube: https://youtu.be/dON6Vg6ygag (vídeo facilitado por la marca, enlazado desde contacto).
 - Música y portada verificadas: https://music.apple.com/us/album/5-estrellas/6810184416
 - Spotify: https://open.spotify.com/album/4CTfRPq2XHiAT4AgysxKav (verificado desde https://distrokid.com/hyperfollow/orlandodobleo/5-estrellas).
 - Enlace alternativo: https://music.amazon.co.uk/albums/B0HJ8FF33S

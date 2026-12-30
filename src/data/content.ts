@@ -57,6 +57,8 @@ export interface GalleryImage {
 export const brand = {
   name: '28 Gramos Records',
   instagram: 'https://www.instagram.com/28gramosrecords/',
+  tiktok: 'https://www.tiktok.com/@28gramosrecords',
+  youtube: 'https://youtu.be/dON6Vg6ygag',
   handle: '@28gramosrecords',
 }
 

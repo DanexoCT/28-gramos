@@ -220,10 +220,12 @@ svg { flex-shrink: 0; }
 .contact-arrow { display: grid; place-items: center; width: 116px; height: 116px; flex-shrink: 0; border: 1px solid #6d656b; border-radius: 50%; transition: background .2s, color .2s; }
 .contact-arrow svg { width: 62px; height: 62px; }
 .contact-arrow:hover { background: var(--color-paper); color: #080808; }
-.contact-row { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-top: 31px; padding-bottom: 55px; border-bottom: 1px solid #383238; }
+.contact-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px; margin-top: 31px; padding-bottom: 55px; border-bottom: 1px solid #383238; }
 .contact-row p { color: #b5adb2; font-size: 14px; }
-.footer-instagram { display: inline-flex; align-items: center; gap: 12px; font-size: 13px; }
-.footer-instagram:hover { color: var(--color-pink); }
+.footer-socials { display: flex; flex-wrap: wrap; gap: 10px; max-width: 100%; }
+.footer-social-link { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; padding: 11px 14px; border: 1px solid #65505f; background: #0b090d; font-size: 12px; transition: color .2s, border-color .2s, background .2s; }
+.footer-social-link:hover { color: #ff80c4; border-color: var(--color-pink); background: #21101b; }
+.footer-social-link > svg:last-of-type { margin-left: auto; }
 .footer-bottom { display: flex; align-items: center; gap: 27px; padding-top: 24px; }
 .footer-logo { width: 100px; }
 .footer-logo img { width: 100px; height: 71px; object-fit: contain; }
@@ -498,7 +500,8 @@ svg { flex-shrink: 0; }
   .contact-arrow svg { width: 27px; height: 27px; }
   .contact-row { display: block; margin-top: 24px; padding-bottom: 35px; }
   .contact-row p { font-size: 11px; line-height: 1.7; }
-  .footer-instagram { margin-top: 20px; font-size: 12px; min-height: 44px; }
+  .footer-socials { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; margin-top: 20px; }
+  .footer-social-link { font-size: 12px; }
   .footer-bottom { flex-wrap: wrap; gap: 15px; padding-top: 20px; }
   .footer-logo, .footer-logo img { width: 82px; }
   .footer-logo img { height: 58px; }

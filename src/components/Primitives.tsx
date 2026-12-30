@@ -11,6 +11,14 @@ export function InstagramIcon({ size = 20 }: { size?: number }) {
   return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r=".9" fill="currentColor" stroke="none" /></svg>
 }
 
+export function TikTokIcon({ size = 20 }: { size?: number }) {
+  return <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 3h3c0 2.6 1.7 4.4 4 4.7v3a8 8 0 0 1-4-1.4v7.1a6 6 0 1 1-6-6v3a3 3 0 1 0 3 3V3Z" /></svg>
+}
+
+export function YouTubeIcon({ size = 20 }: { size?: number }) {
+  return <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fillRule="evenodd" d="M6 5h12a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4Zm4 3.5v7l6-3.5-6-3.5Z" /></svg>
+}
+
 const starPath = 'm12 1.5 3.12 6.32 6.98 1.02-5.05 4.92 1.19 6.95L12 17.43l-6.24 3.28 1.19-6.95L1.9 8.84l6.98-1.02Z'
 
 export function Stars({ className = '', progressive = false }: { className?: string; progressive?: boolean }) {
