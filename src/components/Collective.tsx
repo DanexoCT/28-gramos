@@ -1,17 +1,16 @@
 import { useState } from 'react'
-import { Maximize2 } from 'lucide-react'
 import { gallery, type GalleryImage } from '../data/content'
 import { Reveal, SectionLabel, Stars } from './Primitives'
 import { PhotoLightbox } from './PhotoLightbox'
 import { assetUrl } from '../lib/assets'
 import { HerbLeaf } from './HerbDetails'
 import { BrandBackdrop } from './BrandBackdrop'
+import { PhotoCard } from './PhotoCard'
 
 export function Collective() {
   const [selected, setSelected] = useState<GalleryImage | null>(null)
   const renderPhoto = (photo: GalleryImage, index: number) => <Reveal key={photo.id} className={`gallery-photo gallery-photo-${index}`}>
-    <button className="photo-button" onClick={() => setSelected(photo)} aria-label={`Ampliar: ${photo.alt}`}><img src={photo.src} srcSet={`${photo.thumbnail} ${photo.thumbnailWidth}w, ${photo.src} ${photo.width}w`} sizes={index === 0 ? '(max-width: 767px) 50vw, 62vw' : '(max-width: 767px) 50vw, 46vw'} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" /><span className="image-expand"><Maximize2 size={18} aria-hidden="true" /></span></button>
-    <div className="photo-caption"><span>28GR / {String(index + 1).padStart(2, '0')}</span><span>{photo.caption}</span></div>
+    <PhotoCard photo={photo} number={index + 1} title={photo.caption} eyebrow="LA CLICA / 28 GRAMOS" label={`Ampliar: ${photo.alt}`} buttonClassName="photo-button" srcSet={`${photo.thumbnail} ${photo.thumbnailWidth}w, ${photo.src} ${photo.width}w`} sizes={index === 0 ? '(max-width: 767px) 50vw, 62vw' : '(max-width: 767px) 50vw, 46vw'} onOpen={() => setSelected(photo)} />
   </Reveal>
   return <>
     <section id="colectivo" className="collective-section section-space page-shell" data-ambient aria-labelledby="collective-title">

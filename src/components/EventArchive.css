@@ -13,7 +13,7 @@
 .event-archive-card { min-width: 0; }
 [data-theme="halloween"] { --event-accent: #ff56b3; --event-wash: #381527; --event-border: #754265; }
 [data-theme="pool"] { --event-accent: #75e6e7; --event-wash: #102c33; --event-border: #356370; }
-.event-archive-card article { height: 100%; border: 1px solid #ffffff26; background: #0a090b; }
+.event-archive-card article { height: 100%; overflow: hidden; border: 1px solid #58424f; border-radius: 12px; background: #0a090b; box-shadow: 0 8px 28px #0003; }
 .event-card-link { display: flex; flex-direction: column; height: 100%; }
 .event-card-image { position: relative; overflow: hidden; aspect-ratio: 1.45; background: #141014; }
 .event-card-image::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, #08080855, transparent 35%, #080808a3); }
@@ -22,7 +22,7 @@
 .event-card-edition { display: inline-flex; align-items: center; gap: 8px; top: 20px; left: 20px; padding: 8px 10px; color: var(--event-accent); border: 1px solid var(--event-border); background: #080808d9; font-size: 9px; letter-spacing: .1em; }
 .event-card-number { top: 15px; right: 20px; font-family: var(--font-display); font-size: 40px; font-weight: 600; color: #fff9; }
 .event-card-photo-count { display: flex; align-items: center; gap: 7px; bottom: 22px; left: 22px; font-size: 10px; letter-spacing: .1em; }
-.event-card-open { display: grid; place-items: center; bottom: 16px; right: 20px; width: 44px; height: 44px; border: 1px solid #ffffff59; background: #08080880; transition: color .25s, background .25s; }
+.event-card-open { display: grid; place-items: center; bottom: 16px; right: 20px; width: 44px; height: 44px; border: 1px solid #ffffff59; border-radius: 50%; background: #08080880; transition: color .25s, background .25s; }
 .event-card-body { flex: 1; padding: 24px; }
 .event-card-title-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .event-card-title-row h3 { font-family: var(--font-display); font-size: clamp(29px, 3vw, 43px); line-height: 1; font-weight: 700; text-transform: uppercase; }
@@ -69,7 +69,7 @@
 .event-cover-copy > span { color: var(--event-accent); font-size: 10px; letter-spacing: .14em; line-height: 1.5; }
 .event-cover-copy strong { max-width: 700px; font-family: var(--font-display); font-size: clamp(38px, 4.6vw, 66px); font-weight: 700; line-height: .98; letter-spacing: -.015em; text-wrap: balance; }
 .event-photo-expand { position: absolute; top: 15px; right: 15px; display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid #ffffff60; background: #080808a6; color: #fff; }
-.event-cover figcaption, .event-photo-frame figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-top: 12px; color: #bfb2be; font-size: 10px; line-height: 1.7; letter-spacing: .04em; }
+.event-cover figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-top: 12px; color: #bfb2be; font-size: 10px; line-height: 1.7; letter-spacing: .04em; }
 .event-cover figcaption > :last-child { text-align: right; flex-shrink: 0; }
 .event-story-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8%; margin-top: 38px; padding-top: 30px; border-top: 1px solid #ffffff26; }
 .event-story-row > div > p { max-width: 440px; margin-top: 15px; color: #c7bcc7; font-size: 16px; line-height: 1.8; }
@@ -80,8 +80,7 @@
 .event-flyer-link:hover { color: var(--event-accent); }
 .event-gallery .photo-rail-track { grid-auto-columns: clamp(220px, 27vw, 340px); }
 .event-photo-frame { min-width: 0; margin: 0; }
-.event-photo-frame .event-photo-button { aspect-ratio: 4 / 3; }
-.event-photo-frame figcaption > :last-child { color: var(--event-accent); font-family: var(--font-display); font-size: 15px; }
+.event-photo-frame .photo-card-media { aspect-ratio: 4 / 3; }
 .event-gallery .photo-rail-controls .photo-rail-autoplay, .event-gallery .photo-rail-footer > :first-child { color: var(--event-accent); }
 .event-gallery .photo-rail-controls .photo-rail-autoplay { border-color: var(--event-border); }
 .event-gallery .photo-rail-timer, .event-gallery .photo-rail[data-playing="true"] .photo-rail-progress > span, .event-gallery .photo-rail:hover .photo-rail-progress > span { background: var(--event-accent); }

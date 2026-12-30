@@ -86,7 +86,7 @@ export function PhotoLightbox<T extends Photo>({ photos, selected, title, contex
       </AnimatePresence> : <img className={`dialog-image ${imageClassName}`} src={selected.poster ?? selected.src} alt={selected.alt} width={selected.width} height={selected.height} />}
       {loading && <span className="photo-lightbox-loading" role="status">Cargando imagen…</span>}
     </div>
-    {context && <div className="dialog-caption"><strong>{context}</strong><p>{selected.caption}</p></div>}
+    {context && <div className="dialog-caption"><strong>{context}</strong>{selected.caption !== title && <p>{selected.caption}</p>}</div>}
     <div className="photo-lightbox-nav">
       <button type="button" onClick={() => void move(-1)} aria-label="Foto anterior"><ChevronLeft size={20} aria-hidden="true" /><span>Anterior</span></button>
       <span aria-live="polite">{index + 1} / {photos.length}</span>

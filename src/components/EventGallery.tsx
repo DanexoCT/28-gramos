@@ -6,6 +6,7 @@ import { Reveal } from './Primitives'
 import { PhotoRail } from './PhotoRail'
 import { PhotoLightbox } from './PhotoLightbox'
 import { Modal } from './Modal'
+import { PhotoCard } from './PhotoCard'
 import './EventArchive.css'
 
 export function EventGallery({ event }: { event: EventArchive }) {
@@ -44,10 +45,7 @@ export function EventGallery({ event }: { event: EventArchive }) {
       </Reveal>
       <div className="event-story-row"><div><span className="event-directory-kicker">LA HISTORIA DE ESTA FECHA</span><p>{event.story}</p></div><div className="event-lineup">{event.lineup.length > 0 && <><h3><Mic2 size={15} aria-hidden="true" />EN EL ESCENARIO</h3><ul>{event.lineup.map(artist => <li key={artist}>{artist}</li>)}</ul></>}{event.image && <button type="button" className="event-flyer-link" onClick={() => setFlyerOpen(true)} aria-label={`Ver flyer de ${event.name}, ${event.edition}, evento realizado`}><FileImage size={16} aria-hidden="true" />VER FLYER ORIGINAL<ArrowRight size={16} aria-hidden="true" /></button>}</div></div>
       <PhotoRail id={event.theme === 'halloween' ? 'halloween-archive' : 'pool-party-archive'} title={event.galleryTitle} offset={1} total={event.photos.length} suspended={selected !== null || flyerOpen}>
-        {event.photos.slice(1).map((photo, index) => <figure className="event-photo-frame" key={photo.id}>
-          <button type="button" className="event-photo-button" onClick={() => setSelected(photo)} aria-label={`Ampliar ${event.shortName}: ${photo.alt}`}><img src={photo.src} srcSet={`${photo.thumbnail} 400w, ${photo.src} ${photo.width}w`} sizes="(max-width: 767px) 76vw, 340px" width={photo.width} height={photo.height} alt={photo.alt} loading="lazy" decoding="async" /><span className="event-photo-expand" aria-hidden="true"><Maximize2 size={16} /></span></button>
-          <figcaption><span>{photo.category}</span><span>{String(index + 2).padStart(2, '0')}</span></figcaption>
-        </figure>)}
+        {event.photos.slice(1).map((photo, index) => <PhotoCard key={photo.id} photo={photo} number={index + 2} title={photo.category} eyebrow={event.shortName} label={`Ampliar ${event.shortName}: ${photo.alt}`} className="event-photo-frame" buttonClassName="event-photo-button" srcSet={`${photo.thumbnail} 400w, ${photo.src} ${photo.width}w`} sizes="(max-width: 767px) 76vw, 340px" onOpen={() => setSelected(photo)} />)}
       </PhotoRail>
       {other && <a href={`#${other.galleryId}`} className="event-other-edition"><div><span>OTRA FECHA. LA MISMA CLICA.</span><strong>Explora {other.edition}<ArrowRight size={26} aria-hidden="true" /></strong></div><span>{formatEventDate(other.date!)}</span></a>}
     </div>

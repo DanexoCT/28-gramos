@@ -50,7 +50,7 @@ export function Modal({ title, children, onClose }: { title: string; children: R
     onClick={event => { if (event.target === event.currentTarget) requestClose() }}
   >
     <div className="dialog-content">
-      <div className="dialog-heading"><span>{title}</span><button onClick={requestClose} className="icon-button" aria-label="Cerrar imagen" autoFocus><X size={24} /></button></div>
+      <div className="dialog-heading"><div className="dialog-heading-copy"><span className="dialog-eyebrow">28 GRAMOS / ARCHIVO VISUAL</span><span className="dialog-title">{title}</span></div><button onClick={requestClose} className="icon-button" aria-label="Cerrar imagen" autoFocus><X size={21} /></button></div>
       {children}
     </div>
   </motion.dialog>
