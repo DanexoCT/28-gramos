@@ -1,20 +1,8 @@
-.image-dialog { transform-origin: center; }
-.dialog-content { position: relative; }
-.dialog-impact { display: none; }
-.image-dialog[data-motion="on"][data-state="open"] { animation: image-impact-glow .95s ease-out both; }
-.image-dialog[data-motion="on"][data-state="open"] .dialog-impact { display: block; position: absolute; z-index: 3; inset: 0; overflow: hidden; pointer-events: none; }
-.image-dialog[data-motion="on"] .dialog-impact::after { content: ''; position: absolute; inset: -20% -60%; background: linear-gradient(110deg, transparent 40%, #ff149333 46%, #fff7 50%, #ff149344 53%, transparent 59%); mix-blend-mode: screen; transform: translateX(-100%); animation: image-impact-sweep .72s .16s cubic-bezier(.2, .6, .3, 1) both; }
-.image-dialog[data-motion="on"]::backdrop { animation: image-backdrop-in .65s ease-out both; }
+.image-dialog { transform-origin: center; box-shadow: 0 24px 80px #0009; }
+.image-dialog[data-motion="on"]::backdrop { animation: image-backdrop-in .4s ease-out both; }
 .image-dialog[data-motion="on"][data-state="closing"]::backdrop { animation: image-backdrop-out .2s ease-in both; }
-@keyframes image-backdrop-in { from { background: #0000; backdrop-filter: blur(0); } to { background: #000e; backdrop-filter: blur(6px); } }
-@keyframes image-backdrop-out { from { background: #000e; backdrop-filter: blur(6px); } to { background: #0000; backdrop-filter: blur(0); } }
-@keyframes image-impact-glow {
-  0% { box-shadow: 0 0 0 0 #ff149300, 0 0 0 #0000; }
-  44% { box-shadow: 0 0 0 2px #ff1493aa, 0 0 60px #ff149366, 0 28px 90px #000c; }
-  100% { box-shadow: 0 0 0 0 #ff149300, 0 0 0 #ff149300, 0 28px 90px #000b; }
-}
-@keyframes image-impact-sweep { from { transform: translateX(-100%); opacity: 0; } 25% { opacity: 1; } to { transform: translateX(100%); opacity: 0; } }
+@keyframes image-backdrop-in { from { background: #0000; backdrop-filter: blur(0); } to { background: #000d; backdrop-filter: blur(4px); } }
+@keyframes image-backdrop-out { from { background: #000d; backdrop-filter: blur(4px); } to { background: #0000; backdrop-filter: blur(0); } }
 @media (prefers-reduced-motion: reduce) {
-  .image-dialog, .image-dialog::backdrop, .dialog-impact::after { animation: none !important; }
-  .dialog-impact { display: none !important; }
+  .image-dialog::backdrop { animation: none !important; }
 }
