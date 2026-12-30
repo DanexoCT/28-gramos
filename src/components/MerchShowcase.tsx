@@ -27,9 +27,9 @@ export function MerchShowcase() {
     <div ref={stage} className="merch-product-stage" data-engaged={activeId !== null} onPointerLeave={() => setActiveId(focusedId)}>
       <div className="merch-product-rack" role="list" aria-label="Diseños de playeras de 28 Gramos">
         {merchProducts.map((product, index) => <div className="merch-product" role="listitem" key={product.id} data-active={activeId === product.id} style={{ '--shirt-angle': product.angle, '--shirt-offset': product.offset } as CSSProperties} onPointerEnter={event => { if (event.pointerType !== 'touch') setActiveId(product.id) }}>
-          <button type="button" className="merch-product-pick" aria-label={`Ampliar playera: ${product.name}, ${product.color.toLowerCase()}`} onClick={() => setSelected(product)} onFocus={() => { setFocusedId(product.id); setActiveId(product.id) }} onBlur={event => { setFocusedId(null); if (!stage.current?.contains(event.relatedTarget as Node | null)) setActiveId(null) }}>
+          <button type="button" className="merch-product-pick" aria-label={`Ampliar playera: ${product.name}, ${product.color.toLowerCase()}, corte ${product.fit.toLowerCase()}`} onClick={() => setSelected(product)} onFocus={() => { setFocusedId(product.id); setActiveId(product.id) }} onBlur={event => { setFocusedId(null); if (!stage.current?.contains(event.relatedTarget as Node | null)) setActiveId(null) }}>
             <span className="merch-product-visual"><img src={product.src} srcSet={`${product.thumbnail} 400w, ${product.src} 784w`} sizes="(max-width: 767px) 52vw, 30vw" width={product.width} height={product.height} alt={product.alt} loading="lazy" decoding="async" draggable={false} /></span>
-            <span className="merch-product-caption"><span className="merch-product-number" aria-hidden="true">0{index + 1}</span><span><strong>{product.name}</strong><small>{product.color}</small></span><Maximize2 size={14} aria-hidden="true" /></span>
+            <span className="merch-product-caption"><span className="merch-product-number" aria-hidden="true">0{index + 1}</span><span><strong>{product.name}</strong><small>{product.color} · {product.fit}</small></span><Maximize2 size={14} aria-hidden="true" /></span>
           </button>
         </div>)}
       </div>

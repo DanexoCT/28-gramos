@@ -51,7 +51,7 @@ test('cada playera pasa por delante al acercar el cursor y respeta la pausa', as
 test('las cuatro playeras se amplían con teclado o toque y recuperan el foco', async ({ page }) => {
   await page.goto('./#merch')
   const showcase = page.locator('.merch-showcase')
-  const first = showcase.getByRole('button', { name: 'Ampliar playera: Gato Records, blanca', exact: true })
+  const first = showcase.getByRole('button', { name: 'Ampliar playera: Gato Records, blanca, corte regular', exact: true })
   await first.focus()
   await page.keyboard.press('Enter')
   const dialog = page.getByRole('dialog')
@@ -65,7 +65,7 @@ test('las cuatro playeras se amplían con teclado o toque y recuperan el foco', 
   await expect(first).toBeFocused()
   await expect(dialog).toHaveCount(0)
 
-  const last = showcase.getByRole('button', { name: 'Ampliar playera: 28 Vice City, negra', exact: true })
+  const last = showcase.getByRole('button', { name: 'Ampliar playera: 28 Vice City, negra, corte oversize', exact: true })
   await last.click()
   await expect(dialog.locator('.photo-lightbox-nav > span')).toHaveText('4 / 4')
   await dialog.getByRole('button', { name: 'Foto siguiente', exact: true }).click()
