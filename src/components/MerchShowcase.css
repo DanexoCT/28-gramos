@@ -28,7 +28,8 @@
 .merch-showcase-footer > span { color: #b9adb4; font-size: 9px; letter-spacing: .08em; }
 .merch-showcase-footer a { display: inline-flex; align-items: center; gap: 12px; min-height: 36px; color: var(--color-paper); font-size: 11px; }
 .merch-showcase-footer a:hover { color: #ff82c3; }
-.dialog-image.merch-product-detail-image { padding: clamp(18px, 4vw, 40px); background: linear-gradient(#08080818, #08080844), var(--merch-wall-image) center / cover; }
+.dialog-image.merch-product-detail-image { padding: clamp(18px, 4vw, 40px); background: transparent; }
+.photo-lightbox-stage.merch-product-detail-image { background: linear-gradient(#08080818, #08080844), var(--merch-wall-image) center / cover; }
 @media (hover: hover) and (pointer: fine) {
   [data-motion="on"] .merch-product-visual { transform: translateY(var(--shirt-offset)) rotate(var(--shirt-angle)); }
   [data-motion="on"] .merch-product[data-active="true"] .merch-product-visual { transform: translateY(-24px) rotate(0deg) scale(1.22); filter: drop-shadow(0 29px 18px #000c) brightness(1.05); }
@@ -50,7 +51,7 @@
   .merch-touch-hint { display: inline; }
   .merch-swipe-hint { display: inline; }
   .merch-product-stage { padding: 0; background-color: #242320; background-image: linear-gradient(180deg, #24232000, #24232088 25%, #242320 44%), var(--merch-wall-image-small); background-position: center, center top; background-size: 100% 100%, 100% auto; background-repeat: no-repeat; }
-  .dialog-image.merch-product-detail-image { background-color: #242320; background-image: linear-gradient(180deg, #24232000, #242320 48%), var(--merch-wall-image-small); background-position: center, center top; background-size: 100% 100%, 100% auto; background-repeat: no-repeat; }
+  .photo-lightbox-stage.merch-product-detail-image { background-color: #242320; background-image: linear-gradient(180deg, #24232000, #242320 48%), var(--merch-wall-image-small); background-position: center, center top; background-size: 100% 100%, 100% auto; background-repeat: no-repeat; }
   .merch-product-stage::before { left: 15px; width: 42px; }
   .merch-product-stage::after { display: none; }
   .merch-product-rack { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 100%; gap: 12px; padding: 28px 28px 18px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 28px; scrollbar-width: none; }

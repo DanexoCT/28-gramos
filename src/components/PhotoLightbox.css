@@ -1,0 +1,5 @@
+.photo-lightbox-stage { position: relative; isolation: isolate; overflow: hidden; height: min(66dvh, calc(100dvh - 240px), 620px); min-height: 160px; background: #080808; }
+.photo-lightbox-stage > .dialog-image { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; object-fit: contain; }
+.photo-lightbox-loading { position: absolute; z-index: 2; left: 50%; bottom: 16px; translate: -50% 0; padding: 7px 12px; background: #080808dc; color: #f1ede7; font-size: 11px; white-space: nowrap; animation: photo-loading-reveal .1s .12s both; }
+@keyframes photo-loading-reveal { from { opacity: 0; } to { opacity: 1; } }
+.photo-lightbox-stage.merch-product-detail-image { height: auto; min-height: 0; aspect-ratio: 784 / 684; max-height: min(66dvh, calc(100dvh - 240px), 620px); }

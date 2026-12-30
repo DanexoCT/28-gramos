@@ -1,0 +1,8 @@
+.image-dialog { transform-origin: center; }
+.image-dialog[data-motion="on"]::backdrop { animation: image-backdrop-in .32s ease-out both; }
+.image-dialog[data-motion="on"][data-state="closing"]::backdrop { animation: image-backdrop-out .2s ease-in both; }
+@keyframes image-backdrop-in { from { background: #0000; } to { background: #000e; } }
+@keyframes image-backdrop-out { from { background: #000e; } to { background: #0000; } }
+@media (prefers-reduced-motion: reduce) {
+  .image-dialog::backdrop { animation: none !important; }
+}
