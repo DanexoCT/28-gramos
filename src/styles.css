@@ -476,18 +476,22 @@ svg { flex-shrink: 0; }
   .mission-complete strong { font-size: 26px; }
   .archive-caption h3 { font-size: 10px; }
   .archive-caption p { font-size: 8px; }
+  .collective-section.section-space { padding-block: 52px; }
   .collective-heading { display: block; }
-  .collective-heading .section-title { font-size: clamp(64px, 13vw, 94px); }
-  .collective-intro { margin-top: 29px; min-width: 0; }
+  .collective-heading .section-title { font-size: clamp(52px, 13vw, 76px); line-height: 1; }
+  .collective-intro { margin-top: 16px; min-width: 0; }
   .collective-intro .stars svg { width: 14px; height: 14px; }
-  .collective-intro p { font-size: 13px; margin-top: 13px; }
+  .collective-intro p { font-size: 12px; line-height: 1.6; margin-top: 10px; }
+  .collective-intro .brand-signature { display: none; }
   .brand-signature { font-size: 21px; margin-top: 15px; }
-  .collective-gallery { grid-template-columns: 1fr; gap: 0; margin-top: 38px; }
-  .collective-additions { grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 30px; }
-  .gallery-photo-0 .photo-button { aspect-ratio: 1.04; }
-  .gallery-photo-1 { width: 77%; margin-left: auto; margin-top: 30px; }
-  .gallery-photo-1 .photo-button { aspect-ratio: .92; }
-  .photo-caption { font-size: 6px; line-height: 1.5; }
+  .collective-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 24px; }
+  .collective-additions { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+  .collective-section .photo-button { aspect-ratio: 1.08; border-width: 2px; }
+  .gallery-photo-1 { width: auto; margin: 0; }
+  .collective-section .photo-caption { flex-direction: column; gap: 3px; padding-top: 8px; font-size: 8px; line-height: 1.5; letter-spacing: .03em; }
+  .collective-section .image-expand { width: 26px; height: 26px; right: 7px; bottom: 7px; }
+  .collective-section .image-expand svg { width: 13px; height: 13px; }
+  .collective-section .collective-brand-sticker { display: none; }
   .collective-seal { left: 1%; top: auto; bottom: 21%; width: 112px; padding: 15px 10px 12px; }
   .collective-seal strong { font-size: 29px; }
   .collective-seal > span:first-child { font-size: 7px; }

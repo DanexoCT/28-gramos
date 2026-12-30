@@ -98,9 +98,17 @@ test('contenido, recursos, fechas y composición responsive', async ({ page }, t
     await previous.click()
     await expect(next).toBeEnabled()
   }
+  // The mobile product rack loads its offscreen photographs as they are revealed.
+  for (const image of await page.locator('.merch-product-visual img').all()) {
+    await image.scrollIntoViewIfNeeded()
+    await expect(image).toHaveJSProperty('complete', true)
+  }
   await page.locator('footer').scrollIntoViewIfNeeded()
-  await expect.poll(() => page.locator('img').evaluateAll(images => images.every(image => image.complete && image.naturalWidth > 0))).toBe(true)
-  expect(await page.locator('img').evaluateAll(images => images.every(image => new URL(image.currentSrc).pathname.startsWith('/28-gramos/images/')))).toBe(true)
+  // Decorative stickers hidden by the mobile layout intentionally remain unloaded.
+  await expect.poll(() => page.locator('img:visible').evaluateAll(images =>
+    images.filter(image => !image.complete || image.naturalWidth === 0).map(image => image.src)
+  )).toEqual([])
+  expect(await page.locator('img:visible').evaluateAll(images => images.every(image => new URL(image.currentSrc).pathname.startsWith('/28-gramos/images/')))).toBe(true)
   const missingTargets = await page.locator('a[href^="#"]').evaluateAll(links => links.filter(link => !['#halloween-2026', '#pool-party-2025'].includes(link.getAttribute('href')!) && !document.getElementById(link.getAttribute('href')!.slice(1))).map(link => link.getAttribute('href')))
   expect(missingTargets).toEqual([])
   expect(errors).toEqual([])

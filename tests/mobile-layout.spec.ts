@@ -1,0 +1,93 @@
+import { test, expect } from '@playwright/test'
+
+test('las fichas compactas conservan los enlaces y la clica muestra sus cuatro fotos', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'La composición compacta corresponde a teléfonos')
+  await page.goto('./#artistas')
+  const catalog = page.locator('.artist-discography').first()
+  await expect(catalog).not.toHaveAttribute('open')
+  await expect(catalog.locator('.artist-tracks')).toBeHidden()
+  await expect(page.locator('.artist-platforms a')).toHaveCount(6)
+  await catalog.locator('summary').click()
+  await expect(catalog.locator('.artist-tracks')).toBeVisible()
+  await expect(catalog.locator('.artist-tracks a')).toHaveCount(3)
+  await catalog.locator('summary').click()
+  await expect(catalog.locator('.artist-tracks')).toBeHidden()
+  expect((await page.locator('.artist-grid').boundingBox())!.height).toBeLessThan(650)
+
+  const photos = page.locator('#colectivo .photo-button')
+  await photos.first().scrollIntoViewIfNeeded()
+  const bounds = await photos.evaluateAll(elements => elements.map(element => {
+    const rect = element.getBoundingClientRect()
+    return { x: rect.x, y: rect.y, width: rect.width, bottom: rect.bottom }
+  }))
+  expect(bounds).toHaveLength(4)
+  expect(Math.abs(bounds[0].y - bounds[1].y)).toBeLessThan(2)
+  expect(Math.abs(bounds[2].y - bounds[3].y)).toBeLessThan(2)
+  expect(bounds[2].y).toBeGreaterThan(bounds[0].y)
+  expect(bounds[3].bottom - bounds[0].y).toBeLessThan(500)
+  await photos.last().click()
+  await expect(page.getByRole('dialog').locator('.photo-lightbox-nav > span')).toHaveText('4 / 4')
+  await page.getByRole('button', { name: 'Cerrar imagen', exact: true }).click()
+  await expect(photos.last()).toBeFocused()
+
+  const collaborators = page.locator('#colaboradores')
+  await collaborators.scrollIntoViewIfNeeded()
+  expect((await collaborators.locator('.collaborators-list').boundingBox())!.height).toBeLessThan(950)
+  await expect(collaborators.getByRole('link', { name: /^Conecta con @vgprods/ })).toBeVisible()
+  await expect(collaborators.getByRole('link', { name: /^Consulta fechas con Bernah/ })).toBeVisible()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+})
+
+test('la vitrina se recorre con botones y con un gesto táctil, y permite ampliar el modelo', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'La navegación táctil corresponde a teléfonos')
+  await page.goto('./#merch')
+  const showcase = page.locator('.merch-showcase')
+  const position = showcase.locator('.merch-touch-position')
+  const next = showcase.getByRole('button', { name: 'Playera siguiente', exact: true })
+  const previous = showcase.getByRole('button', { name: 'Playera anterior', exact: true })
+  await expect(previous).toBeDisabled()
+  await next.click()
+  await expect(position).toContainText('02 / 04')
+  await expect(position).toContainText('Clasic 28')
+  const rack = showcase.locator('.merch-product-rack')
+  await rack.scrollIntoViewIfNeeded()
+  const bounds = (await rack.boundingBox())!
+  const y = bounds.y + bounds.height * .4
+  const start = bounds.x + bounds.width * .8
+  const end = bounds.x + bounds.width * .2
+  const touch = await page.context().newCDPSession(page)
+  await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: start, y }] })
+  for (let step = 1; step <= 8; step++) {
+    await touch.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: start + (end - start) * step / 8, y }] })
+  }
+  await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+  await touch.detach()
+  await expect(position).toContainText('03 / 04')
+  await expect(position).toContainText('28 Rockstar')
+  await showcase.getByRole('button', { name: 'Ampliar playera: 28 Rockstar, negra, corte regular', exact: true }).tap()
+  await expect(page.getByRole('dialog')).toHaveAccessibleName('28 Rockstar')
+  await expect(page.getByRole('dialog').locator('.dialog-caption')).toContainText('Corte regular')
+  await page.getByRole('button', { name: 'Cerrar imagen', exact: true }).tap()
+  await next.click()
+  await expect(position).toContainText('04 / 04')
+  await expect(next).toBeDisabled()
+  await previous.click()
+  await expect(position).toContainText('03 / 04')
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+})
+
+test('los temas permanecen abiertos en escritorio al cambiar desde móvil', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'Comprueba el cambio de composición en escritorio')
+  await page.goto('./#artistas')
+  const catalog = page.locator('.artist-discography').first()
+  await expect(catalog).toHaveAttribute('open')
+  await expect(catalog.locator('.artist-tracks')).toBeVisible()
+  await page.setViewportSize({ width: 390, height: 844 })
+  await expect(catalog).not.toHaveAttribute('open')
+  await catalog.locator('summary').click()
+  await expect(catalog).toHaveAttribute('open')
+  await catalog.locator('summary').click()
+  await page.setViewportSize({ width: 1440, height: 960 })
+  await expect(catalog).toHaveAttribute('open')
+  await expect(catalog.locator('.artist-tracks')).toBeVisible()
+})

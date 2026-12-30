@@ -10,7 +10,7 @@ import { BrandBackdrop } from './BrandBackdrop'
 export function Collective() {
   const [selected, setSelected] = useState<GalleryImage | null>(null)
   const renderPhoto = (photo: GalleryImage, index: number) => <Reveal key={photo.id} className={`gallery-photo gallery-photo-${index}`}>
-    <button className="photo-button" onClick={() => setSelected(photo)} aria-label={`Ampliar: ${photo.alt}`}><img src={photo.src} srcSet={`${photo.thumbnail} ${photo.thumbnailWidth}w, ${photo.src} ${photo.width}w`} sizes={index === 0 ? '(max-width: 767px) 100vw, 62vw' : '(max-width: 767px) 90vw, 46vw'} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" /><span className="image-expand"><Maximize2 size={18} aria-hidden="true" /></span></button>
+    <button className="photo-button" onClick={() => setSelected(photo)} aria-label={`Ampliar: ${photo.alt}`}><img src={photo.src} srcSet={`${photo.thumbnail} ${photo.thumbnailWidth}w, ${photo.src} ${photo.width}w`} sizes={index === 0 ? '(max-width: 767px) 50vw, 62vw' : '(max-width: 767px) 50vw, 46vw'} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" /><span className="image-expand"><Maximize2 size={18} aria-hidden="true" /></span></button>
     <div className="photo-caption"><span>28GR / {String(index + 1).padStart(2, '0')}</span><span>{photo.caption}</span></div>
   </Reveal>
   return <>

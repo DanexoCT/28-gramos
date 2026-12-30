@@ -7,12 +7,17 @@ test('cada playera pasa por delante al acercar el cursor y respeta la pausa', as
   const products = stage.locator('.merch-product')
   const visuals = stage.locator('.merch-product-visual')
   await stage.scrollIntoViewIfNeeded()
-  await stage.locator('img').evaluateAll(images => Promise.all(images.map(image => image.decode())))
+  if (isMobile) await stage.locator('img').first().evaluate(image => image.decode())
+  else await stage.locator('img').evaluateAll(images => Promise.all(images.map(image => image.decode())))
   await expect(products).toHaveCount(4)
   await expect(stage).toHaveCSS('transform', 'none')
 
   if (isMobile) {
     await products.first().getByRole('button').focus()
+    await expect.poll(() => visuals.first().evaluate(element => new DOMMatrix(getComputedStyle(element).transform).a)).toBeGreaterThan(1)
+    await page.getByRole('button', { name: 'Pausar animaciones', exact: true }).click()
+    await expect(visuals.first()).toHaveCSS('transform', 'none')
+    await page.emulateMedia({ reducedMotion: 'reduce' })
     await expect(visuals.first()).toHaveCSS('transform', 'none')
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
     return

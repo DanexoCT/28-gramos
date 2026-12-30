@@ -46,8 +46,9 @@
   .merch-image-button:hover .merch-expand { background: var(--color-paper); color: #080808; }
 }
 @media (max-width: 767px) {
-  .merch-heading { display: block; margin-top: 28px; }
-  .merch-heading h2 { font-size: clamp(68px, 17vw, 112px); }
+  .merch-lookbook.section-space { padding-block: 52px; }
+  .merch-heading { display: block; margin-top: 24px; }
+  .merch-heading h2 { font-size: clamp(54px, 14.5vw, 86px); line-height: 1.02; margin-top: 14px; }
   .merch-archive-label { font-size: 9px; letter-spacing: .04em; }
   .merch-lookbook .section-topline { gap: 12px; flex-wrap: wrap; }
   .merch-intro { display: none; }
@@ -55,11 +56,11 @@
   .merch-lead { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .merch-primary > .merch-frame { width: 90%; }
   .merch-logo-fill { flex: none; min-height: 0; height: clamp(74px, 24vw, 110px); margin: 10px 0 0; }
-  .merch-side { flex-direction: row; align-items: center; gap: 18px; }
+  .merch-side { flex-direction: row; align-items: center; gap: 14px; }
   .merch-side-copy { flex: 1; align-self: center; padding: 0; }
   .merch-side-copy > span { font-size: 10px; }
   .merch-side-copy > span:first-child { font-size: 9px; letter-spacing: .04em; }
-  .merch-side-copy p { font-size: clamp(27px, 7vw, 45px); margin: 12px 0; }
+  .merch-side-copy p { font-size: clamp(22px, 6vw, 38px); line-height: 1.08; margin: 10px 0; }
   .merch-side > .merch-frame { width: 49%; }
   .merch-side .merch-image-button { aspect-ratio: .85; }
   .merch-frame figcaption { font-size: 10px; gap: 6px; margin-top: 9px; }
