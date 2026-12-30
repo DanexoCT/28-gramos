@@ -9,6 +9,7 @@ test('la apertura, las dos direcciones y el cierre del visor tienen movimiento s
   const stage = dialog.locator('.photo-lightbox-stage')
   await expect(dialog).toHaveAttribute('data-motion', 'on')
   await expect.poll(() => dialog.evaluate(element => getComputedStyle(element).opacity)).toBe('1')
+  await expect(dialog).toHaveCSS('transform', 'none')
   const height = (await stage.boundingBox())!.height
 
   await dialog.getByRole('button', { name: 'Foto siguiente', exact: true }).click()
