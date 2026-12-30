@@ -2,11 +2,16 @@ import { useRef, useState, type CSSProperties } from 'react'
 import { ArrowUpRight, Maximize2 } from 'lucide-react'
 import { brand } from '../data/content'
 import { merchProducts } from '../data/merchProducts'
+import { assetUrl } from '../lib/assets'
 import { ExternalAnchor } from './Primitives'
 import { PhotoLightbox } from './PhotoLightbox'
 import './MerchShowcase.css'
 
 type Product = (typeof merchProducts)[number]
+const backgroundStyle = {
+  '--merch-wall-image': `url("${assetUrl('images/merch/concrete-graffiti.webp')}")`,
+  '--merch-wall-image-small': `url("${assetUrl('images/merch/concrete-graffiti-800.webp')}")`,
+} as CSSProperties
 
 export function MerchShowcase() {
   const [activeId, setActiveId] = useState<string | null>(null)
@@ -14,7 +19,7 @@ export function MerchShowcase() {
   const [selected, setSelected] = useState<Product | null>(null)
   const stage = useRef<HTMLDivElement>(null)
 
-  return <section className="merch-showcase" aria-labelledby="merch-showcase-title">
+  return <section className="merch-showcase" aria-labelledby="merch-showcase-title" style={backgroundStyle}>
     <div className="merch-showcase-heading">
       <div><span className="merch-kicker">LA MERCH / 4 DISEÑOS</span><h3 id="merch-showcase-title">ELIGE TU SELLO<span>.</span></h3></div>
       <p className="merch-showcase-hint"><span className="merch-pointer-hint">Pasa el cursor por una playera.<br />Haz clic para verla de cerca.</span><span className="merch-touch-hint">Toca una playera para verla de cerca.</span></p>
