@@ -5,7 +5,6 @@ import { assetUrl } from '../lib/assets'
 import { SceneAtmosphere } from './VisualEffects'
 import { DistrictRadar, WantedHud } from './StreetDetails'
 import { HerbLeaf } from './HerbDetails'
-import { BrandBackdrop } from './BrandBackdrop'
 
 export function Hero() {
   const [entered, setEntered] = useState(false)
@@ -17,7 +16,6 @@ export function Hero() {
   return <section id="inicio" className="hero relative" data-ambient data-entered={entered} aria-labelledby="hero-title">
     <div className="hero-photo" aria-hidden="true"><img src={assetUrl('images/collective-1220.webp')} srcSet={`${assetUrl('images/collective-700.webp')} 700w, ${assetUrl('images/collective-1220.webp')} 1220w`} sizes="(max-width: 767px) 100vw, 70vw" alt="" width="1220" height="1224" fetchPriority="high" /></div>
     <div className="hero-shade" aria-hidden="true" />
-    <BrandBackdrop section="hero" />
     <SceneAtmosphere />
     <WantedHud />
     <div className="hero-content page-shell relative">

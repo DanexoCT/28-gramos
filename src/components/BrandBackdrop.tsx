@@ -2,7 +2,6 @@ import { assetUrl } from '../lib/assets'
 import './BrandBackdrop.css'
 
 const artworks = {
-  hero: ['monogram-outline'],
   music: ['monogram-clean', 'wanted-sticker'],
   artists: ['cat-records', 'bubble-dark'],
   collaborators: ['monogram-outline'],
