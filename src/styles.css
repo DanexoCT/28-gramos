@@ -44,8 +44,8 @@ svg { flex-shrink: 0; }
 .main-navigation .mobile-instagram, .menu-toggle { display: none; }
 .icon-button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; background: transparent; }
 .menu-toggle { display: none; }
-.hero { min-height: 735px; isolation: isolate; overflow: clip; }
-.hero-photo { position: absolute; top: 0; right: 0; bottom: 0; width: 72%; z-index: -3; }
+.hero { min-height: 735px; isolation: isolate; }
+.hero-photo { position: absolute; top: 0; right: 0; bottom: 0; width: 72%; z-index: -3; overflow: clip; }
 .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 48% 39%; filter: grayscale(1) brightness(.72) contrast(1.12); }
 .hero-shade { position: absolute; inset: 0; z-index: -2; background: linear-gradient(90deg, #080808 5%, #080808ed 25%, #08080877 47%, #0808080a 74%), linear-gradient(0deg, #080808e8 0%, transparent 34%); }
 .hero-content { padding-top: 55px; padding-bottom: 104px; }
@@ -159,7 +159,7 @@ svg { flex-shrink: 0; }
 .tracklist li::before { counter-increment: track; content: counter(track, decimal-leading-zero); color: #a69fa4; font-size: 9px; }
 .tracklist li small { display: block; color: #a69fa4; font-size: 8px; margin-top: 4px; }
 .release-credit { color: #9a9298; font-size: 8px; margin-top: 16px; }
-.events-section { position: relative; overflow: clip; background: #130b17; border-block: 1px solid #382138; }
+.events-section { position: relative; background: #130b17; border-block: 1px solid #382138; }
 .events-section::before { content: ''; position: absolute; width: 52%; height: 100%; top: 0; right: 0; opacity: .08; background: url('/images/festival.webp') center top / cover; filter: blur(3px); pointer-events: none; }
 .events-section .section-topline { position: relative; }
 .events-section .section-topline .stars { color: var(--color-pink); }
